@@ -1,635 +1,1445 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>  Openbox — Premium Business Analytics & Software Internships</title>
-
-    <!-- Tailwind CSS v4 CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-    <!-- Alpine.js for global application interactive state mechanics -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
-    <!-- FontAwesome 6 CDN for modern UI controls -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Google Fonts for sharp typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
-        rel="stylesheet">
-
-    <!-- Theme Architecture Design Pattern Initializer -->
-    <script>
-        if (localStorage.getItem('theme') === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
-            document.documentElement.classList.remove('dark');
-        } else {
-            document.documentElement.classList.add('dark');
-        }
-    </script>
-
-    <style>
-        :root {
-            --primary: #2563eb;
-            --accent: #3b82f6;
-            --background: #f8fafc;
-            --foreground: #0f172a;
-            --muted-bg: #f1f5f9;
-            --muted-text: #475569;
-            --blur-tint: rgba(248, 250, 252, 0.8);
-            --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
-            --card: #ffffff;
-            --grid-line: rgba(15, 23, 42, 0.04);
-        }
-
-        .dark {
-            --primary: #3b82f6;
-            --accent: #60a5fa;
-            --background: #0a0a0c;
-            --foreground: #f8fafc;
-            --muted-bg: #111115;
-            --muted-text: #94a3b8;
-            --blur-tint: rgba(10, 10, 12, 0.8);
-            --shadow-sm: 0 10px 30px rgba(0, 0, 0, 0.5);
-            --card: #111115;
-            --grid-line: rgba(255, 255, 255, 0.03);
-        }
-
-        [x-cloak] {
-            display: none !important;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--background);
-            color: var(--muted-text);
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-
-        .heading-font {
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
-        .bg-grid {
-            background-size: 40px 40px;
-            background-image:
-                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-        }
-
-        @keyframes openLidLeft {
-            0% {
-                transform: translate(0, 0) skewY(0deg) scaleY(1);
-            }
-
-            100% {
-                transform: translate(-4px, -10px) rotate(-15deg) skewX(-10deg);
-            }
-        }
-
-        @keyframes openLidRight {
-            0% {
-                transform: translate(0, 0) skewY(0deg) scaleY(1);
-            }
-
-            100% {
-                transform: translate(4px, -10px) rotate(15deg) skewX(10deg);
-            }
-        }
-
-        .box-lid-l {
-            transform-origin: 50px 72px;
-            animation: openLidLeft 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-            animation-delay: 0.3s;
-        }
-
-        .box-lid-r {
-            transform-origin: 50px 72px;
-            animation: openLidRight 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-            animation-delay: 0.3s;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Openbox Internship — Task-Based Virtual Internship Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #090d16;
+      --card-slate: #111827;
+      --border-slate: #1f2937;
+      --neon-lime: #C5FF00;
+      --electric-cyan: #38bdf8;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-obsidian);
+      color: #f8fafc;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    .lime-btn {
+      background-color: #C5FF00;
+      color: #090d16;
+      font-weight: 800;
+      transition: all 0.2s ease;
+    }
+    .lime-btn:hover {
+      background-color: #d4ff33;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(197, 255, 0, 0.22);
+    }
+    .lime-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+  </style>
 </head>
+<body class="min-h-screen pb-20 antialiased selection:bg-[#C5FF00] selection:text-[#090d16]">
 
-<body class="min-h-screen relative selection:bg-blue-600 selection:text-white pb-12">
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-40 bg-[#090d16]/90 backdrop-blur-xl border-b border-[#1f2937]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button onclick="switchMainTab('internship')" class="flex items-center gap-2.5 cursor-pointer text-left">
+          <div class="w-9 h-9 rounded-xl bg-[#C5FF00] text-[#090d16] font-extrabold flex items-center justify-center text-sm tracking-tight">
+            OB
+          </div>
+          <div>
+            <span class="font-extrabold text-sm tracking-tight text-white block leading-none">OPENBOX</span>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[#38bdf8]">Internship Hub</span>
+          </div>
+        </button>
 
-    <!-- Global Header Component -->
-    <header
-        class="max-w-6xl mx-auto mt-4 mx-4 lg:mx-auto bg-[var(--blur-tint)] backdrop-blur-xl shadow-[var(--shadow-sm)] border border-slate-200 dark:border-white/10 rounded-2xl sticky top-4 z-50 transition-all duration-300"
-        x-data="{ mobileOpen: false }">
-        <div class="h-20 px-4 md:px-6 flex items-center justify-between">
+        <nav class="hidden md:flex items-center gap-2 pl-4 border-l border-[#1f2937] text-xs font-bold">
+          <button id="tab-btn-internship" onclick="switchMainTab('internship')" class="px-3.5 py-1.5 rounded-xl bg-[#C5FF00] text-[#090d16] cursor-pointer transition">
+            Internship Tracks
+          </button>
+          <button id="tab-btn-admin" onclick="switchMainTab('admin')" class="hidden px-3.5 py-1.5 rounded-xl bg-[#111827] border border-amber-500/40 text-amber-400 hover:bg-amber-500/10 cursor-pointer transition">
+            <i class="fa-solid fa-shield-halved mr-1"></i> Admin / Mentor Studio
+          </button>
+        </nav>
+      </div>
 
-            <!-- Logo & Branding Section -->
-            <a href="#" class="flex items-center gap-3 focus:outline-none shrink-0 group"
-                aria-label="Openbox Accelerator Home">
-                <svg class="h-11 w-auto text-[var(--primary)] filter drop-shadow-[0_2px_10px_rgba(59,130,246,0.15)]"
-                    viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="50,52 70,62 50,72 30,62" fill="currentColor" fill-opacity="0.18"
-                            stroke="none" />
-                        <polygon points="50,95 18,78 18,58 50,75" />
-                        <polygon points="50,95 82,78 82,58 50,75" />
-                        <line x1="50" y1="65" x2="50" y2="95" />
-                        <polygon class="box-lid-l" points="50,52 18,42 18,62 50,72" fill="var(--card)" />
-                        <polygon class="box-lid-r" points="50,52 82,42 82,62 50,72" fill="var(--card)" />
-                    </g>
-                </svg>
-                <div class="flex flex-col text-left leading-none pr-2">
-                    <span class="text-[var(--foreground)] font-black text-xl tracking-tight heading-font">  Openbox</span>
-                    <span class="text-[var(--primary)] font-bold text-[9px] tracking-[0.25em] uppercase mt-0.5">Growth Partner</span>
-                </div>
-            </a>
+      <!-- User Session Controls -->
+      <div class="flex items-center gap-2.5">
+        <div id="user-pill" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#111827] border border-[#1f2937] text-xs">
+          <span id="user-role-badge" class="px-1.5 py-0.5 rounded text-[10px] font-mono-code font-bold uppercase bg-[#38bdf8]/15 text-[#38bdf8]">Student</span>
+          <span id="user-name-display" class="font-bold text-white">Builder</span>
+        </div>
 
-            <!-- Desktop Navigation Menu -->
-            <nav class="hidden md:flex items-center gap-7 text-[13px] font-semibold text-[var(--muted-text)]">
-                <a href="#how-it-works" class="hover:text-[var(--foreground)] transition-colors">Framework</a>
-                <a href="#tracks" class="hover:text-[var(--foreground)] transition-colors">Cohort Paths</a>
-                <a href="#proof" class="hover:text-[var(--foreground)] transition-colors">Showcase</a>
-                <a href="#faqs" class="hover:text-[var(--foreground)] transition-colors">FAQ Hub</a>
-            </nav>
+        <button id="open-auth-btn" onclick="openAuthModal('login')" class="px-4 py-2 rounded-xl text-xs font-extrabold lime-btn cursor-pointer">
+          Login / Register
+        </button>
 
-            <!-- Functional Actions Shell -->
-            <div class="flex items-center gap-3">
-                <!-- Theme System Switcher -->
-                <button id="theme-toggle" class="p-2 w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--muted-bg)] text-[var(--muted-text)] hover:text-[var(--foreground)] transition-colors cursor-pointer" title="Toggle System Visual Workspace Profile">
-                    <i id="theme-toggle-dark-icon" class="fa-solid fa-moon text-sm hidden dark:block"></i>
-                    <i id="theme-toggle-light-icon" class="fa-solid fa-sun text-sm dark:hidden"></i>
+        <button id="logout-btn" onclick="logoutSession()" class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-[#111827] border border-[#1f2937] text-slate-400 hover:text-rose-400 cursor-pointer" title="Logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SESSION PROMPT BANNER -->
+  <div id="guest-banner" class="bg-[#38bdf8]/10 border-b border-[#38bdf8]/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <span class="text-sky-200"><i class="fa-solid fa-circle-info mr-1.5 text-[#38bdf8]"></i>Sign in or register with your email &amp; password to save sprint progress and submissions to Google Sheets.</span>
+      <button onclick="openAuthModal('register')" class="px-3 py-1 rounded-lg bg-[#38bdf8] text-[#090d16] font-extrabold cursor-pointer">Create Free Account</button>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- VIEW 1: INTERNSHIP TRACKS & SPRINT WORKBENCH                          -->
+  <!-- ====================================================================== -->
+  <main id="view-internship" class="max-w-7xl mx-auto px-4 sm:px-6 pt-8">
+
+    <!-- Track Selector Bar (Scalable to Add More Tracks Later) -->
+    <div class="mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="text-xs font-mono-code font-bold uppercase tracking-wider text-slate-400">Select Internship Track</span>
+        <span class="text-[11px] font-mono-code text-emerald-400"><i class="fa-solid fa-layer-group mr-1"></i>Multi-Track Ready</span>
+      </div>
+      <div id="track-selector-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </div>
+
+    <!-- Active Track Hero Card -->
+    <section class="rounded-2xl bg-[#111827] border border-[#1f2937] p-6 sm:p-8 mb-8 relative overflow-hidden">
+      <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-[#C5FF00]/5 blur-3xl pointer-events-none"></div>
+
+      <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-8 relative z-10">
+        <div class="max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span id="track-code-badge" class="px-2.5 py-1 rounded-md text-[10px] font-mono-code font-bold uppercase tracking-wider bg-[#C5FF00]/15 text-[#C5FF00] border border-[#C5FF00]/30"></span>
+            <span id="track-duration-badge" class="px-2.5 py-1 rounded-md text-[10px] font-mono-code font-semibold bg-[#090d16] text-[#38bdf8] border border-[#1f2937]"></span>
+          </div>
+
+          <h1 id="track-hero-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-3 leading-tight"></h1>
+          <p id="track-hero-desc" class="text-sm text-slate-400 leading-relaxed mb-5"></p>
+
+          <div id="track-stack-tags" class="flex flex-wrap items-center gap-2 mb-6"></div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="document.getElementById('architecture-modal').classList.remove('hidden')" class="px-4 py-2.5 rounded-xl bg-[#090d16] hover:bg-slate-900 border border-[#1f2937] hover:border-[#38bdf8] text-xs font-bold text-white flex items-center gap-2 cursor-pointer transition">
+              <i class="fa-solid fa-folder-tree text-[#38bdf8]"></i> Starter Architecture
+            </button>
+            <button onclick="document.getElementById('rubric-modal').classList.remove('hidden')" class="px-4 py-2.5 rounded-xl bg-[#090d16] hover:bg-slate-900 border border-[#1f2937] hover:border-[#C5FF00] text-xs font-bold text-slate-300 flex items-center gap-2 cursor-pointer transition">
+              <i class="fa-solid fa-scale-balanced text-[#C5FF00]"></i> 100-Pt Grading Rubric
+            </button>
+            <button onclick="syncFromSheet()" id="refresh-sheet-btn" class="px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-[#1f2937] text-xs font-mono-code text-slate-400 hover:text-white cursor-pointer transition">
+              <i class="fa-solid fa-rotate"></i> Sync Sheet
+            </button>
+          </div>
+        </div>
+
+        <!-- Track Progress & Certificate Box -->
+        <div class="shrink-0 lg:w-80 p-5 rounded-2xl bg-[#090d16] border border-[#1f2937]">
+          <div class="flex items-center justify-between text-xs font-mono-code font-bold mb-2">
+            <span class="text-slate-400 uppercase">Track Progress</span>
+            <span id="track-progress-label" class="text-[#C5FF00]">0/6 Verified</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[#111827] border border-[#1f2937] overflow-hidden mb-4">
+            <div id="track-progress-bar" class="h-full bg-[#C5FF00] transition-all duration-500" style="width: 0%"></div>
+          </div>
+
+          <div id="track-sprint-summary" class="space-y-1.5 text-[11px] font-mono-code text-slate-400 mb-4"></div>
+
+          <button
+            id="claim-cert-btn"
+            onclick="openCertificateModal()"
+            disabled
+            class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold bg-[#111827] border border-[#1f2937] text-slate-500 cursor-not-allowed transition"
+          >
+            <i class="fa-solid fa-lock mr-1.5"></i> Approve All Sprints for Certificate
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Track Certificate & LinkedIn Showcase Banner -->
+    <section id="track-cert-banner" class="hidden mb-8 rounded-2xl bg-gradient-to-r from-[#111827] via-[#0f172a] to-[#111827] border-2 border-[#C5FF00]/60 p-6 sm:p-7 shadow-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-md text-[10px] font-mono-code font-bold uppercase tracking-widest bg-[#C5FF00] text-[#090d16] mb-2">
+            ✓ TRACK VERIFIED • CERTIFICATE UNLOCKED
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Internship Completion Certificate &amp; LinkedIn Post Ready</h2>
+          <p class="text-xs text-slate-400 mt-1">Download your PNG certificate or copy your shareable LinkedIn post with your live GitHub deliverable URL.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button onclick="openCertificateModal()" class="px-5 py-3 rounded-xl lime-btn text-xs cursor-pointer flex items-center gap-2">
+            <i class="fa-solid fa-award"></i> Download Certificate
+          </button>
+          <button id="copy-li-btn" onclick="copyLinkedInPost()" class="px-4 py-3 rounded-xl bg-[#090d16] border border-[#38bdf8]/40 hover:border-[#38bdf8] text-[#38bdf8] text-xs font-bold cursor-pointer transition flex items-center gap-2">
+            <i class="fa-brands fa-linkedin"></i> Copy LinkedIn Post
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split Sprint Workbench -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Sprint List (4 Cols) -->
+      <div class="lg:col-span-4 space-y-2.5">
+        <div class="flex items-center justify-between px-1 mb-1">
+          <h2 class="text-xs font-mono-code font-bold uppercase tracking-wider text-slate-400">Sprint Modules</h2>
+          <span class="text-[11px] font-mono-code text-[#38bdf8]">75+ Pts Rubric</span>
+        </div>
+        <div id="sprint-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Active Sprint Workbench (8 Cols) -->
+      <div class="lg:col-span-8 rounded-2xl bg-[#111827] border border-[#1f2937] p-6 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#1f2937]">
+          <div>
+            <span id="sp-tag" class="text-xs font-mono-code font-bold text-[#38bdf8] uppercase"></span>
+            <h2 id="sp-title" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5"></h2>
+          </div>
+          <span id="sp-status-badge" class="px-3 py-1 rounded-lg text-xs font-mono-code font-bold bg-[#090d16] text-slate-400 border border-[#1f2937]"></span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div class="p-4 rounded-xl bg-[#090d16] border border-[#1f2937]">
+            <div class="text-[10px] font-mono-code font-bold uppercase tracking-wider text-[#38bdf8] mb-1.5">Sprint Objective</div>
+            <p id="sp-objective" class="text-xs text-slate-300 leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#090d16] border border-[#1f2937]">
+            <div class="text-[10px] font-mono-code font-bold uppercase tracking-wider text-[#C5FF00] mb-1.5">Verification Artifact</div>
+            <p id="sp-artifact" class="text-xs text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <h3 class="text-xs font-mono-code font-bold uppercase tracking-wider text-white mb-2.5">Step-by-Step Build Instructions</h3>
+          <ol id="sp-steps" class="space-y-2 text-xs text-slate-300 list-decimal list-inside bg-[#090d16] p-4 rounded-xl border border-[#1f2937]"></ol>
+        </div>
+
+        <div class="mb-6">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono-code font-bold uppercase tracking-wider text-slate-400">Starter Boilerplate &amp; Formula Hint</span>
+            <button id="copy-snippet-btn" onclick="copySnippet()" class="px-3 py-1 rounded-lg bg-[#090d16] border border-[#1f2937] hover:border-[#C5FF00] text-[11px] font-mono-code text-[#C5FF00] cursor-pointer">
+              <i class="fa-regular fa-copy mr-1"></i> Copy Snippet
+            </button>
+          </div>
+          <pre id="sp-code" class="p-4 rounded-xl bg-[#090d16] border border-[#1f2937] text-[11px] font-mono-code text-sky-300 overflow-x-auto leading-relaxed"></pre>
+        </div>
+
+        <div class="mb-7">
+          <h3 class="text-xs font-mono-code font-bold uppercase tracking-wider text-white mb-2.5">Mandatory Acceptance Criteria</h3>
+          <ul id="sp-criteria" class="space-y-1.5 text-xs text-slate-300"></ul>
+        </div>
+
+        <!-- Submission Form & Live Sandbox Validator -->
+        <form onsubmit="submitSprintWork(event)" class="pt-6 border-t border-[#1f2937] space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-white">Submit Sprint Deliverable</h3>
+            <span id="auto-check-score" class="text-xs font-mono-code font-bold text-[#38bdf8]">Auto-Check Score: 0/100</span>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Public GitHub Repository URL <span class="text-rose-400">*</span></label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="inp-gh-url" type="url" required placeholder="https://github.com/username/quantpulse-terminal"
+                class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-[#1f2937] focus:border-[#C5FF00] focus:outline-none text-xs font-mono-code text-white" />
+              <button type="button" id="btn-verify-gh" onclick="checkGitHubRepo()"
+                class="px-4 py-2.5 rounded-xl bg-[#090d16] border border-[#38bdf8]/40 hover:border-[#38bdf8] text-[#38bdf8] text-xs font-mono-code font-bold cursor-pointer shrink-0">
+                <i class="fa-brands fa-github mr-1.5"></i>Verify Repo
+              </button>
+            </div>
+            <div id="gh-check-result" class="hidden mt-2 p-3 rounded-xl bg-[#090d16] border border-[#1f2937] text-xs font-mono-code"></div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Live Demo URL (Vercel / GitHub Pages)</label>
+              <input id="inp-demo-url" type="url" placeholder="https://username.github.io/quantpulse/"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-[#1f2937] focus:border-[#38bdf8] focus:outline-none text-xs font-mono-code text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Google Apps Script Web App URL</label>
+              <div class="flex gap-2">
+                <input id="inp-gas-url" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+                  class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-[#1f2937] focus:border-[#38bdf8] focus:outline-none text-xs font-mono-code text-white" />
+                <button type="button" id="btn-ping-gas" onclick="pingEndpoint()"
+                  class="px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-emerald-500/40 hover:border-emerald-400 text-emerald-400 text-xs font-mono-code font-bold cursor-pointer shrink-0">
+                  Ping Endpoint
                 </button>
-
-                <!-- Global Call-to-Action -->
-                <a href="#tracks"
-                    class="hidden sm:inline-flex items-center text-xs font-bold bg-[var(--foreground)] text-[var(--background)] px-5 h-10 rounded-xl hover:bg-[var(--primary)] hover:text-white shadow-sm transition-all duration-300">
-                    Apply for Track
-                </a>
-
-                <!-- Mobile Submenu Trigger Button -->
-                <button @click="mobileOpen = !mobileOpen" class="md:hidden p-2 w-10 h-10 flex items-center justify-center rounded-xl bg-[var(--muted-bg)] text-[var(--muted-text)] transition-colors" aria-label="Toggle Mobile Menu">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path :class="{'hidden': mobileOpen, 'inline-flex': !mobileOpen }" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
-                        <path :class="{'hidden': !mobileOpen, 'inline-flex': mobileOpen }" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
+              </div>
+              <div id="gas-ping-result" class="hidden mt-2 p-2.5 rounded-xl bg-[#090d16] border border-[#1f2937] text-[11px] font-mono-code"></div>
             </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Implementation Notes / Paper Ledger Metrics</label>
+            <textarea id="inp-notes" rows="3" placeholder="Document your architecture choices, rolling accuracy, or paper P&L results..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-[#1f2937] focus:border-[#C5FF00] focus:outline-none text-xs text-white"></textarea>
+          </div>
+
+          <div id="sp-mentor-remark" class="hidden p-3.5 rounded-xl bg-[#38bdf8]/10 border border-[#38bdf8]/30 text-xs text-sky-200"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <button type="submit" id="btn-submit-sprint" class="px-6 py-3 rounded-xl lime-btn text-xs cursor-pointer flex items-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i> Submit Sprint to Sheet
+            </button>
+            <span id="submit-status-msg" class="text-xs font-mono-code font-semibold"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- VIEW 2: ADMIN & MENTOR MANAGEMENT STUDIO                               -->
+  <!-- ====================================================================== -->
+  <section id="view-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#1f2937]">
+      <div>
+        <span class="text-[10px] font-mono-code font-bold uppercase tracking-widest text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded">Openbox Operations Studio</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">Manage Users, Roles &amp; Sprint Submissions</h1>
+      </div>
+      <button onclick="loadAdminStudio()" class="px-4 py-2.5 rounded-xl lime-btn text-xs cursor-pointer">
+        <i class="fa-solid fa-rotate mr-1"></i> Refresh Sheet Data
+      </button>
+    </div>
+
+    <p id="admin-status-bar" class="text-xs font-mono-code text-[#38bdf8]"></p>
+
+    <!-- Sprint Submissions Queue -->
+    <div class="rounded-2xl bg-[#111827] border border-[#1f2937] overflow-hidden">
+      <div class="p-4 border-b border-[#1f2937] flex items-center justify-between">
+        <h2 class="text-sm font-extrabold text-white">Sprint Submissions &amp; Mentor Approvals</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-[#090d16] text-slate-400 font-mono-code uppercase border-b border-[#1f2937]">
+            <tr>
+              <th class="p-3.5">Intern</th>
+              <th class="p-3.5">Track / Sprint</th>
+              <th class="p-3.5">Deliverables</th>
+              <th class="p-3.5">Mentor Remark</th>
+              <th class="p-3.5">Status &amp; Review</th>
+            </tr>
+          </thead>
+          <tbody id="admin-subs-tbody" class="divide-y divide-[#1f2937]"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Admin User & Role Manager -->
+    <div id="admin-users-section" class="hidden space-y-4">
+      <div class="rounded-2xl bg-[#111827] border border-[#1f2937] p-5">
+        <h3 class="text-sm font-extrabold text-white mb-3">Add New User / Mentor Directly to Sheet</h3>
+        <form onsubmit="adminAddUser(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+          <input id="new-u-name" type="text" required placeholder="Full Name" class="px-3 py-2 rounded-xl bg-[#090d16] border border-[#1f2937] text-xs text-white" />
+          <input id="new-u-email" type="email" required placeholder="email@domain.com" class="px-3 py-2 rounded-xl bg-[#090d16] border border-[#1f2937] text-xs text-white" />
+          <input id="new-u-pass" type="text" required placeholder="Password" class="px-3 py-2 rounded-xl bg-[#090d16] border border-[#1f2937] text-xs text-white" />
+          <select id="new-u-role" class="px-3 py-2 rounded-xl bg-[#090d16] border border-[#1f2937] text-xs text-white">
+            <option value="Student">Student</option>
+            <option value="Mentor">Mentor</option>
+            <option value="Admin">Admin</option>
+          </select>
+          <button type="submit" class="py-2 px-4 rounded-xl lime-btn text-xs cursor-pointer">+ Add User</button>
+        </form>
+      </div>
+
+      <div class="rounded-2xl bg-[#111827] border border-[#1f2937] overflow-hidden">
+        <div class="p-4 border-b border-[#1f2937]">
+          <h2 class="text-sm font-extrabold text-white">Registered Users, Roles &amp; Access</h2>
         </div>
-
-        <!-- Responsive Mobile Dropdown Drawer -->
-        <div x-show="mobileOpen" x-cloak x-transition:enter="transition ease-out duration-200"
-            x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
-            x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0"
-            x-transition:leave-end="opacity-0 -translate-y-4"
-            class="md:hidden px-6 pb-6 pt-2 flex flex-col gap-4 border-t border-slate-200 dark:border-white/10"
-            @click.away="mobileOpen = false">
-            <a href="#how-it-works" @click="mobileOpen = false"
-                class="text-sm font-semibold py-1 text-[var(--muted-text)] hover:text-[var(--foreground)]">Framework</a>
-            <a href="#tracks" @click="mobileOpen = false"
-                class="text-sm font-semibold py-1 text-[var(--muted-text)] hover:text-[var(--foreground)]">Cohort
-                Paths</a>
-            <a href="#proof" @click="mobileOpen = false"
-                class="text-sm font-semibold py-1 text-[var(--muted-text)] hover:text-[var(--foreground)]">Showcase</a>
-            <a href="#faqs" @click="mobileOpen = false"
-                class="text-sm font-semibold py-1 text-[var(--muted-text)] hover:text-[var(--foreground)]">FAQ Hub</a>
-            <a href="#tracks" @click="mobileOpen = false"
-                class="sm:hidden block text-center bg-[var(--foreground)] text-[var(--background)] text-xs font-bold uppercase tracking-widest py-3 rounded-xl hover:bg-[var(--primary)] hover:text-white transition-all mt-2">
-                Apply for Track
-            </a>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-[#090d16] text-slate-400 font-mono-code uppercase border-b border-[#1f2937]">
+              <tr>
+                <th class="p-3.5">Name &amp; Email</th>
+                <th class="p-3.5">GitHub</th>
+                <th class="p-3.5">Role</th>
+                <th class="p-3.5">Account Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody" class="divide-y divide-[#1f2937]"></tbody>
+          </table>
         </div>
-    </header>
+      </div>
+    </div>
+  </section>
 
-    <!-- Hero Section -->
-    <main class="relative pt-16 pb-20 md:pt-24 md:pb-32 overflow-hidden bg-grid">
-        <div
-            class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[250px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none">
+  <!-- ====================================================================== -->
+  <!-- MODALS: SHEET LOGIN/REGISTER, ARCHITECTURE, RUBRIC & CERTIFICATE       -->
+  <!-- ====================================================================== -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#111827] border border-[#1f2937] max-w-md w-full rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#1f2937]">
+        <div>
+          <span class="text-[10px] font-mono-code font-bold uppercase text-[#C5FF00]">Openbox Sheet Database</span>
+          <h3 class="text-lg font-extrabold text-white">Internship Portal Access</h3>
         </div>
+        <button onclick="document.getElementById('auth-modal').classList.add('hidden')" class="w-8 h-8 rounded-lg bg-[#090d16] text-slate-400 hover:text-white cursor-pointer">✕</button>
+      </div>
 
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <!-- Eyebrow Tag -->
-            <div
-                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-slate-200 dark:border-white/10 bg-[var(--card)] text-xs text-blue-500 font-medium tracking-wide mb-6 backdrop-blur-sm shadow-sm">
-                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
-                Built For Ambitious Developers. Zero Tutorial Hell.
-            </div>
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#090d16] mb-4">
+        <button id="mode-login-btn" type="button" onclick="setAuthTab('login')" class="py-2 rounded-lg text-xs font-extrabold bg-[#C5FF00] text-[#090d16] cursor-pointer">Login</button>
+        <button id="mode-reg-btn" type="button" onclick="setAuthTab('register')" class="py-2 rounded-lg text-xs font-bold text-slate-400 cursor-pointer">Register</button>
+      </div>
 
-            <!-- Main Headline -->
-            <h1
-                class="heading-font text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[var(--foreground)] mb-6 max-w-4xl mx-auto leading-[1.15]">
-                Internships That <br class="sm:hidden"> Actually
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600">Build You.</span>
-            </h1>
-
-            <!-- Subheadline -->
-            <p class="text-base sm:text-lg md:text-xl text-[var(--muted-text)] max-w-2xl mx-auto mb-10 leading-relaxed">
-                Traditional courses teach you syntax.   Openbox throws you into active engineering pipelines. Start with
-                our free 4-week student community tasks, or unlock the full premium accelerator track to build
-                production-grade startup apps.
-            </p>
-
-            <!-- Action Buttons with Contextual Subtitles -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-4 max-w-xl mx-auto mb-16">
-                <!-- Primary Action -->
-                <a href="https://openboxgp.vercel.app/community.html"
-                    class="w-full sm:w-auto group flex flex-col items-center justify-center px-8 py-3.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-semibold shadow-xl shadow-blue-600/20 transition-all duration-200">
-                    <span class="flex items-center gap-2">Join Free Community (₹0)</span>
-                    <span class="text-[10px] opacity-70 font-normal mt-0.5 tracking-wide">4-Week Task Sprint Entry</span>
-                </a>
-
-                <!-- Secondary Action -->
-                <a href="#tracks"
-                    class="w-full sm:w-auto group flex flex-col items-center justify-center px-8 py-3.5 bg-[var(--muted-bg)] hover:bg-blue-600/10 text-[var(--foreground)] rounded-xl font-semibold border border-slate-200 dark:border-white/10 transition-all duration-200">
-                    <span class="flex items-center gap-2">Go Premium Track (₹99)</span>
-                    <span class="text-[10px] text-[var(--muted-text)] font-normal mt-0.5 tracking-wide">Weekend Panels & Verified Certificate</span>
-                </a>
-            </div>
-
-            <!-- Trust / Social Proof Badges -->
-            <div
-                class="grid grid-cols-3 gap-4 max-w-3xl mx-auto pt-8 border-t border-slate-200 dark:border-white/5 text-center">
-                <div class="space-y-1">
-                    <div class="text-xs text-[var(--muted-text)] font-medium tracking-wider uppercase">Active Modules
-                    </div>
-                    <div class="heading-font text-xl sm:text-2xl font-bold text-[var(--foreground)]">50+ Projects</div>
-                </div>
-                <div class="space-y-1 border-x border-slate-200 dark:border-white/5 px-4">
-                    <div class="text-xs text-[var(--muted-text)] font-medium tracking-wider uppercase">Skin In The Game
-                    </div>
-                    <div class="heading-font text-xl sm:text-2xl font-bold text-[var(--foreground)]">₹99 One-Time</div>
-                </div>
-                <div class="space-y-1">
-                    <div class="text-xs text-[var(--muted-text)] font-medium tracking-wider uppercase">Core Deliverable
-                    </div>
-                    <div class="heading-font text-xl sm:text-2xl font-bold text-[var(--foreground)] tracking-tight">Live
-                        GitHub Commits</div>
-                </div>
-            </div>
+      <form onsubmit="submitAuthForm(event)" class="space-y-3.5">
+        <div id="reg-name-box" class="hidden">
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Full Name (For Certificate)</label>
+          <input id="auth-inp-name" type="text" placeholder="Your Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-[#1f2937] text-xs text-white" />
         </div>
-    </main>
-
-    <!-- Interactive Journey Section -->
-    <section id="how-it-works" class="py-20 border-t border-slate-200 dark:border-white/5 relative bg-grid">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="heading-font text-3xl sm:text-4xl font-bold text-[var(--foreground)] mb-4 tracking-tight">
-                    How We Turn Students into <span class="text-blue-500">Engineers</span>
-                </h2>
-                <p class="text-[var(--muted-text)] max-w-xl mx-auto text-sm sm:text-base">
-                    No artificial tutorial sandboxes. Click through our 4-stage pipeline below to see the exact
-                    environment you'll ship code in.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <!-- Pipeline Controllers (Left Side - 5 Columns) -->
-                <div class="lg:col-span-5 space-y-4">
-                    <button onclick="switchTab(1)" id="step-btn-1" class="tab-btn w-full text-left p-5 rounded-xl border transition-all duration-200 bg-blue-600/10 border-blue-500/30 group cursor-pointer">
-                        <div class="flex items-start gap-4">
-                            <span id="step-num-1" class="heading-font text-lg font-bold text-blue-500 bg-blue-500/10 px-2.5 py-1 rounded border border-blue-500/20">01</span>
-                            <div>
-                                <h4 class="text-[var(--foreground)] font-semibold text-base transition-colors group-hover:text-blue-500">Strict Vetting</h4>
-                                <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Drop your resume and GitHub. We screen out absolute slackers to keep the collaborative talent pool high-value.</p>
-                            </div>
-                        </div>
-                    </button>
-
-                    <button onclick="switchTab(2)" id="step-btn-2" class="tab-btn w-full text-left p-5 rounded-xl border transition-all duration-200 bg-[var(--card)] border-slate-200 dark:border-white/5 hover:border-blue-500/30 group cursor-pointer">
-                        <div class="flex items-start gap-4">
-                            <span id="step-num-2" class="heading-font text-lg font-bold text-[var(--muted-text)] bg-[var(--muted-bg)] px-2.5 py-1 rounded border border-transparent">02</span>
-                            <div>
-                                <h4 class="text-[var(--foreground)] font-semibold text-base transition-colors group-hover:text-blue-500">Active Code Scoping</h4>
-                                <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">No static clone apps. You receive an isolated, genuine module allocation of a production codebase.</p>
-                            </div>
-                        </div>
-                    </button>
-
-                    <button onclick="switchTab(3)" id="step-btn-3" class="tab-btn w-full text-left p-5 rounded-xl border transition-all duration-200 bg-[var(--card)] border-slate-200 dark:border-white/5 hover:border-blue-500/30 group cursor-pointer">
-                        <div class="flex items-start gap-4">
-                            <span id="step-num-3" class="heading-font text-lg font-bold text-[var(--muted-text)] bg-[var(--muted-bg)] px-2.5 py-1 rounded border border-transparent">03</span>
-                            <div>
-                                <h4 class="text-[var(--foreground)] font-semibold text-base transition-colors group-hover:text-blue-500">Brutal Code Reviews</h4>
-                                <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Submit pull requests directly to senior devs. Expect real critical refactoring commentary that forces growth.</p>
-                            </div>
-                        </div>
-                    </button>
-
-                    <button onclick="switchTab(4)" id="step-btn-4" class="tab-btn w-full text-left p-5 rounded-xl border transition-all duration-200 bg-[var(--card)] border-slate-200 dark:border-white/5 hover:border-blue-500/30 group cursor-pointer">
-                        <div class="flex items-start gap-4">
-                            <span id="step-num-4" class="heading-font text-lg font-bold text-[var(--muted-text)] bg-[var(--muted-bg)] px-2.5 py-1 rounded border border-transparent">04</span>
-                            <div>
-                                <h4 class="text-[var(--foreground)] font-semibold text-base transition-colors group-hover:text-blue-500">Production Shipping</h4>
-                                <p class="text-xs text-[var(--muted-text)] mt-1 leading-relaxed">Your clean commits deploy live. Lock down concrete verification links to pass screeners easily.</p>
-                            </div>
-                        </div>
-                    </button>
-                </div>
-
-                <!-- Live Environment Screen Visualizer (Right Side - 7 Columns) -->
-                <div
-                    class="lg:col-span-7 bg-[#111115] border border-white/5 rounded-xl overflow-hidden shadow-2xl shadow-black/50">
-                    <div class="bg-[#16161c] px-4 py-3 border-b border-white/5 flex items-center justify-between">
-                        <div class="flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-full bg-red-500/40"></span>
-                            <span class="w-3 h-3 rounded-full bg-yellow-500/40"></span>
-                            <span class="w-3 h-3 rounded-full bg-green-500/40"></span>
-                        </div>
-                        <div id="terminal-title" class="text-xs text-gray-500 font-mono tracking-tight">
-                              Openbox-verify.sh</div>
-                        <div class="w-12"></div>
-                    </div>
-
-                    <div class="p-6 font-mono text-xs sm:text-sm min-h-[340px] flex flex-col justify-between text-left">
-                        <div id="terminal-content" class="space-y-4 leading-relaxed text-gray-300">
-                            <!-- Injected programmatically by script -->
-                        </div>
-                        <div
-                            class="pt-4 border-t border-white/5 flex items-center justify-between text-[11px] text-gray-500">
-                            <span id="terminal-status">Pipeline Status: STANDBY</span>
-                            <span>UTF-8</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Email Address</label>
+          <input id="auth-inp-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-[#1f2937] text-xs text-white" />
         </div>
-    </section>
-
-    <!-- Community & Pricing Funnel Section -->
-    <section id="tracks" class="py-20 border-t border-slate-200 dark:border-white/5 relative bg-grid">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="heading-font text-3xl sm:text-4xl font-bold text-[var(--foreground)] mb-4 tracking-tight">
-                    One Community. <span class="text-blue-500">Two Paths to Growth.</span>
-                </h2>
-                <p class="text-[var(--muted-text)] max-w-xl mx-auto text-sm sm:text-base">
-                    Join our ecosystem of engineering students. Start free with core foundational tasks, or unlock the
-                    full production engineering stack.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
-                <!-- Card 1: Free 4-Week Sprint Entry -->
-                <div
-                    class="flex flex-col justify-between p-8 rounded-2xl border border-slate-200 dark:border-white/5 bg-[var(--card)] relative overflow-hidden group hover:border-blue-500/30 transition-all duration-300">
-                    <div>
-                        <div class="text-xs font-bold tracking-wider text-[var(--muted-text)] uppercase mb-2">The
-                            Foundation</div>
-                        <h3 class="heading-font text-2xl font-bold text-[var(--foreground)] mb-2">4-Week Task Sprint
-                        </h3>
-                        <p class="text-sm text-[var(--muted-text)] mb-6 leading-relaxed">Your entry point into real
-                            engineering workflows. Get a clear idea of actual industry expectations while working
-                            through structured milestones.</p>
-
-                        <div class="space-y-2 border-t border-slate-200 dark:border-white/5 pt-6 mb-8">
-                            <div class="text-xs font-semibold text-[var(--muted-text)] uppercase tracking-wider mb-2">
-                                What’s Included:</div>
-                            <ul class="space-y-3 text-sm text-[var(--muted-text)]">
-                                <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✓</span>
-                                    Curated Core Learning Materials</li>
-                                <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✓</span>
-                                    4-Weeks of Scheduled Task-Based Milestones</li>
-                                <li class="flex items-center gap-2.5"><span class="text-emerald-500 font-bold">✓</span>
-                                    Peer Student Dev Community Access</li>
-                                <li class="flex items-center gap-2.5 opacity-40 line-through"><span>✗</span> Live
-                                    Weekend Interactive Expert Panels</li>
-                                <li class="flex items-center gap-2.5 opacity-40 line-through"><span>✗</span> Verified
-                                    Internship Certificate & Reference</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="mb-4">
-                            <span class="heading-font text-3xl font-bold text-[var(--foreground)]">₹0</span>
-                            <span class="text-xs text-[var(--muted-text)] font-medium ml-1">Free Forever</span>
-                        </div>
-                        <a href="https://openboxgp.vercel.app/community.html"
-                            class="w-full inline-flex items-center justify-center px-5 py-3 text-sm font-semibold text-[var(--muted-text)] bg-[var(--muted-bg)] hover:bg-blue-600/10 border border-slate-200 dark:border-white/10 rounded-xl transition-all duration-200">
-                            Join Free Community
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Card 2: Premium Industry Tier -->
-                <div
-                    class="flex flex-col justify-between p-8 rounded-2xl border-2 border-blue-500/40 bg-[var(--card)] relative overflow-hidden shadow-xl shadow-blue-600/5 group">
-                    <div>
-                        <div
-                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-500/10 border border-blue-500/20 text-[10px] font-bold tracking-wider text-blue-500 uppercase mb-3">
-                            Recommended Accelerator
-                        </div>
-                        <h3 class="heading-font text-2xl font-bold text-[var(--foreground)] mb-2">Full Accelerator Track
-                        </h3>
-                        <p class="text-sm text-[var(--muted-text)] mb-6 leading-relaxed">For developers ready to skip
-                            intermediate hurdles. Write production code, interface with tech professionals, and claim
-                            verified proof of your skillset.</p>
-
-                        <div class="space-y-2 border-t border-slate-200 dark:border-white/5 pt-6 mb-8">
-                            <div class="text-xs font-semibold text-blue-500 uppercase tracking-wider mb-2">Everything in
-                                Free, plus:</div>
-                            <ul class="space-y-3 text-sm text-[var(--foreground)]">
-                                <li class="flex items-center gap-2.5"><span class="text-blue-500 font-bold">✓</span>
-                                    <strong>Weekend Interactive Panels</strong> with Tech Pros</li>
-                                <li class="flex items-center gap-2.5"><span class="text-blue-500 font-bold">✓</span>
-                                    <strong>Verified Internship Certificate</strong> & Reference Letter</li>
-                                <li class="flex items-center gap-2.5"><span class="text-blue-500 font-bold">✓</span>
-                                    Production Startup Module Assignments</li>
-                                <li class="flex items-center gap-2.5"><span class="text-blue-500 font-bold">✓</span>
-                                    1-on-1 Critical Pull Request Reviews</li>
-                                <li class="flex items-center gap-2.5"><span class="text-blue-500 font-bold">✓</span>
-                                    Profile Architecture (GitHub & LinkedIn)</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="mb-4">
-                            <span class="heading-font text-3xl font-bold text-[var(--foreground)]">₹99</span>
-                            <span class="text-xs text-[var(--muted-text)] font-medium ml-1">One-Time Commitment Fee</span>
-                        </div>
-                        <a href="#"
-                            class="w-full inline-flex items-center justify-center px-5 py-3 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-xl shadow-lg shadow-blue-600/20 transition-all duration-200">
-                            Apply for Accelerator Tier 🚀
-                        </a>
-                    </div>
-                </div>
-            </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Password</label>
+          <input id="auth-inp-pass" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-[#1f2937] text-xs text-white" />
         </div>
-    </section>
-
-    <!-- Proof of Work Showcase Section -->
-    <section id="proof" class="py-20 border-t border-slate-200 dark:border-white/5 relative bg-grid">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="heading-font text-3xl sm:text-4xl font-bold text-[var(--foreground)] mb-4 tracking-tight">
-                    Engineered by Our Interns
-                </h2>
-                <p class="text-[var(--muted-text)] max-w-xl mx-auto text-sm sm:text-base">
-                    Real Code. Real Impact. No basic todo-list clones.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <!-- Project 1 -->
-                <div
-                    class="p-6 bg-[var(--card)] border border-slate-200 dark:border-white/5 rounded-xl space-y-4 shadow-sm">
-                    <div class="text-xs text-blue-500 font-mono">01 / Distributed Task Engine</div>
-                    <h4 class="text-[var(--foreground)] font-bold text-lg heading-font">Real-Time Sync Engine</h4>
-                    <p class="text-sm text-[var(--muted-text)]">Building a highly concurrent task manager with strict
-                        real-time room synchronization states.</p>
-                    <div class="text-xs text-[var(--muted-text)] font-mono">React • Node.js • Socket.io • MongoDB</div>
-                </div>
-                <!-- Project 2 -->
-                <div
-                    class="p-6 bg-[var(--card)] border border-slate-200 dark:border-white/5 rounded-xl space-y-4 shadow-sm">
-                    <div class="text-xs text-blue-500 font-mono">02 / High-Throughput Checkout Pipeline</div>
-                    <h4 class="text-[var(--foreground)] font-bold text-lg heading-font">Secure Transaction Flow</h4>
-                    <p class="text-sm text-[var(--muted-text)]">Engineering a modular, highly secure transactional
-                        checkout route with strict database validation rules.</p>
-                    <div class="text-xs text-[var(--muted-text)] font-mono">Next.js • TypeScript • Stripe • Tailwind CSS
-                    </div>
-                </div>
-            </div>
+        <div id="reg-gh-box" class="hidden">
+          <label class="block text-xs font-semibold text-slate-300 mb-1">GitHub Profile URL (Optional)</label>
+          <input id="auth-inp-gh" type="url" placeholder="https://github.com/username" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-[#1f2937] text-xs text-white" />
         </div>
-    </section>
+        <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl lime-btn text-xs cursor-pointer">Sign In</button>
+        <p id="auth-err-msg" class="text-xs font-semibold text-center text-rose-400"></p>
+      </form>
+    </div>
+  </div>
 
-    <!-- FAQ Section -->
-    <section id="faqs" class="py-20 border-t border-slate-200 dark:border-white/5 relative bg-grid">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="heading-font text-3xl sm:text-4xl font-bold text-[var(--foreground)] mb-4 tracking-tight">
-                    Hard Questions, Direct Answers
-                </h2>
-            </div>
+  <!-- Starter Architecture Modal -->
+  <div id="architecture-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#111827] border border-[#1f2937] max-w-2xl w-full rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#1f2937]">
+        <h3 class="text-base font-extrabold text-white">Required GitHub Repository Architecture</h3>
+        <button onclick="document.getElementById('architecture-modal').classList.add('hidden')" class="w-8 h-8 rounded-lg bg-[#090d16] text-slate-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <pre class="p-4 rounded-xl bg-[#090d16] border border-[#1f2937] text-xs font-mono-code text-[#C5FF00] overflow-x-auto leading-relaxed mb-4">openbox-quantpulse-internship/
+├── index.html              # Easy Buy/Sell + Quant Pro HTML5 Canvas UI
+├── README.md               # Setup guide, formulas &amp; paper-ledger metrics
+├── src/
+│   ├── ingestion.js        # Binance WebSocket + Apps Script session poller
+│   ├── features.js         # VWAP ±2σ, RVOL, ATR momentum, CVD, Hurst
+│   ├── model.js            # Online Logistic Regression + Triple-Barrier
+│   └── ledger.js           # Paper ledger with fees, slippage &amp; drift breaker
+└── apps-script/
+    └── Code.gs             # UrlFetchApp proxy, LockService &amp; 07:30 AM digest</pre>
+      <p class="text-xs text-slate-400">Keep secrets/API keys out of public client files and make at least 6 incremental sprint commits.</p>
+    </div>
+  </div>
 
-            <div class="space-y-6">
-                <div class="p-6 bg-[var(--card)] border border-slate-200 dark:border-white/5 rounded-xl shadow-sm">
-                    <h4 class="text-[var(--foreground)] font-semibold mb-2 heading-font">Is the 4-week task internship
-                        completely free?</h4>
-                    <p class="text-sm text-[var(--muted-text)]">Yes. We provide the entry-level tasks and curated
-                        learning materials to the student community at zero cost so everyone gets a clear idea of actual
-                        work.</p>
-                </div>
-                <div class="p-6 bg-[var(--card)] border border-slate-200 dark:border-white/5 rounded-xl shadow-sm">
-                    <h4 class="text-[var(--foreground)] font-semibold mb-2 heading-font">What do I get in the paid
-                        version?</h4>
-                    <p class="text-sm text-[var(--muted-text)]">The ₹99 tier unlocks interactive weekend panels with
-                        industry professionals, direct 1-on-1 code reviews from senior developers, and a verified,
-                        shareable Internship Certificate with a reference letter.</p>
-                </div>
-                <div class="p-6 bg-[var(--card)] border border-slate-200 dark:border-white/5 rounded-xl shadow-sm">
-                    <h4 class="text-[var(--foreground)] font-semibold mb-2 heading-font">Why is the premium tier only
-                        ₹99?</h4>
-                    <p class="text-sm text-[var(--muted-text)]">We don't believe in charging massive student debt. The
-                        ₹99 acts as a psychological commitment filter—ensuring you have enough skin in the game to
-                        actually finish the work.</p>
-                </div>
-            </div>
+  <!-- Rubric Modal -->
+  <div id="rubric-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#111827] border border-[#1f2937] max-w-xl w-full rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#1f2937]">
+        <h3 class="text-base font-extrabold text-white">Capstone Grading Rubric (100 Points • 75+ to Pass)</h3>
+        <button onclick="document.getElementById('rubric-modal').classList.add('hidden')" class="w-8 h-8 rounded-lg bg-[#090d16] text-slate-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <ul class="space-y-2.5 text-xs text-slate-300">
+        <li class="p-3 rounded-xl bg-[#090d16] border border-[#1f2937]"><strong class="text-[#C5FF00]">Architecture &amp; Code Hygiene (25 pts):</strong> Clean <code>/src</code>, <code>/apps-script</code>, <code>README.md</code>, zero exposed keys, 6+ commits.</li>
+        <li class="p-3 rounded-xl bg-[#090d16] border border-[#1f2937]"><strong class="text-[#38bdf8]">Live Data &amp; Quota Engineering (25 pts):</strong> Working market feed with exchange session gating and fallback handling.</li>
+        <li class="p-3 rounded-xl bg-[#090d16] border border-[#1f2937]"><strong class="text-emerald-400">Self-Learning &amp; Risk Logic (30 pts):</strong> Google Sheets weight persistence, Triple-Barrier grading, and brokerage/slippage deduction.</li>
+        <li class="p-3 rounded-xl bg-[#090d16] border border-[#1f2937]"><strong class="text-purple-400">Dual-Mode UX &amp; Documentation (20 pts):</strong> Easy Buy/Sell + Quant Pro UI plus clear setup documentation.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Certificate Modal -->
+  <div id="cert-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#111827] border border-[#1f2937] max-w-4xl w-full rounded-2xl p-6 shadow-2xl my-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-[#1f2937]">
+        <h3 class="text-lg font-extrabold text-white">Verified Openbox Internship Certificate</h3>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="downloadCertPng()" class="px-4 py-2 rounded-xl lime-btn text-xs cursor-pointer">Download PNG</button>
+          <button onclick="copyLinkedInPost()" class="px-4 py-2 rounded-xl bg-[#090d16] border border-[#38bdf8] text-[#38bdf8] text-xs font-bold cursor-pointer">Copy LinkedIn Post</button>
+          <button onclick="document.getElementById('cert-modal').classList.add('hidden')" class="px-3 py-2 rounded-xl bg-[#090d16] text-slate-400 text-xs font-bold cursor-pointer">✕</button>
         </div>
-    </section>
+      </div>
+      <canvas id="cert-canvas" width="1400" height="980" class="w-full h-auto rounded-xl border border-[#1f2937] mb-4"></canvas>
+      <div class="p-3.5 rounded-xl bg-[#090d16] border border-[#1f2937]">
+        <p id="cert-li-caption" class="text-xs text-slate-300 leading-relaxed select-all"></p>
+      </div>
+    </div>
+  </div>
 
-    <!-- Unified Script Controllers Orchestrator -->
-    <script>
-        // Interactive Console Data Matrix Map
-        const tabData = {
-            1: {
-                title: "  Openbox-vetting_pipeline.sh",
-                status: "VETTING STATUS: IN_PROGRESS",
-                content: `
-                    <p class="text-gray-500">// Processing incoming candidate credentials...</p>
-                    <p class="text-blue-400">$   Openbox parse --resume --github</p>
-                    <div class="p-3 bg-white/5 rounded border border-white/5 text-gray-400 space-y-1 mt-2">
-                        <p class="text-white font-medium">[SYSTEM LOG]: Parsing applicant data...</p>
-                        <p>↳ Core development syntax stack familiarity verified.</p>
-                        <p class="text-yellow-500">⚠️ Flagged: Cookie-cutter clone repositories located on profile.</p>
-                        <p class="text-green-400">✓ Approved: Baseline logical aptitude matches code standards.</p>
-                    </div>
-                    <p class="text-green-500 mt-2">● Verification step 01 locked. Passing to system module assignment.</p>
-                `
-            },
-            2: {
-                title: "allocate_startup_module.js",
-                status: "SCOPE STATUS: ALLOCATED",
-                content: `
-                    <p class="text-gray-500">// Fetching live isolated database branches...</p>
-                    <p class="text-blue-400">$ git checkout -b   Openbox-feature/high-throughput-checkout</p>
-                    <div class="p-3 bg-white/5 rounded border border-white/5 text-gray-400 space-y-1 mt-2">
-                        <p class="text-white font-medium">[SYSTEM SCOPE]: System Engine Module</p>
-                        <p>🚀 Target: Implement strict atomic states inside checkout hooks.</p>
-                        <p>🛠️ Env Architecture: Next.js, Stripe SDK, PostgreSQL</p>
-                        <p class="text-red-400">✗ No Tutorial Guidelines: Must build via production spec sheets.</p>
-                    </div>
-                    <p class="text-blue-400 mt-2">● Dynamic environment variables generated successfully.</p>
-                `
-            },
-            3: {
-                title: "brutal_review_panel.py",
-                status: "REVIEW STATUS: CRITICAL_FEEDBACK",
-                content: `
-                    <p class="text-blue-400">$ git push origin   Openbox-feature/high-throughput-checkout</p>
-                    <p class="text-gray-500">// Automated test runner and lead dev feedback logs:</p>
-                    <div class="p-3 bg-white/5 rounded border border-white/5 text-gray-400 space-y-1 mt-2 font-mono">
-                        <p class="text-red-400 font-medium">[REJECTION]: Memory Leak Detected on Hook Unmount</p>
-                        <p class="text-gray-400">"Your database connection pools are remaining open. You're idling active tasks; rewrite the cleanup mechanism using explicit connection terminates."</p>
-                        <p class="text-yellow-500">→ Advice: Avoid nested async waits inside state tracking blocks.</p>
-                    </div>
-                `
-            },
-            4: {
-                title: "production_deploy_stream.sh",
-                status: "DEPLOY STATUS: LIVE_COMMITTED",
-                content: `
-                    <p class="text-blue-400">$   Openbox-pipeline --trigger-production-merge</p>
-                    <p class="text-gray-400">Optimizing core engine bundles... done.</p>
-                    <p class="text-gray-400">Uploading signed structural application builds to Edge networks...</p>
-                    <div class="p-3 bg-emerald-950/40 rounded border border-emerald-500/20 text-emerald-400 space-y-1 mt-2">
-                        <p class="font-bold">✓ DEPLOYMENT SUCCESSFUL [V4.12.0]</p>
-                        <p class="text-xs">Live Verification Link generated for resume credentials.</p>
-                        <p class="text-xs">Reference verification letter logged inside system partner index.</p>
-                    </div>
-                `
-            }
+  <script>
+    // ========================================================================
+    // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT /exec URL HERE:
+    // ========================================================================
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzuF_hLOONhYsg0YsCUevyFGpJRuE1FJoSz8nWl6bLsI2ALnTwk49tP1B7bvbfS4ZjzDQ/exec";
+
+    // ========================================================================
+    // MULTI-TRACK INTERNSHIP REGISTRY
+    // To add future tracks: append another object `{ courseId, shortTitle, title, duration, stack, description, sprints }`
+    // ========================================================================
+    const INTERNSHIP_TRACKS = [
+      {
+        courseId: "INTERN-QUANT-01",
+        shortTitle: "Track 01 • QuantPulse AI Terminal",
+        title: "Quantitative Intraday AI & Self-Learning Trading Terminal",
+        duration: "3–4 Weeks • 6 Sequential Sprints",
+        stack: ["JavaScript", "WebSockets", "Google Apps Script", "Online ML", "GitHub"],
+        description: "Ship a live, self-learning intraday analytics system to GitHub with real-time WebSockets, session-gated feeds, VWAP/Hurst features, Triple-Barrier online logistic regression, Google Sheets weight memory, and dual-mode UX.",
+        sprints: [
+          {
+            id: "SPRINT-1",
+            num: 1,
+            title: "Multi-Asset Ingestion & Quota Gating",
+            objective: "Connect Binance WebSockets for 24/7 crypto ticks and build a Google Apps Script proxy (UrlFetchApp) to fetch NSE/US stocks and Forex without CORS errors, skipping closed market hours.",
+            artifact: "Working Code.gs proxy returning live JSON OHLCV candles for 5+ assets.",
+            steps: [
+              "Create src/ingestion.js with Binance WebSocket streams and REST/synthetic fallback.",
+              "Add a doGet(e) proxy in apps-script/Code.gs using UrlFetchApp for equities and Forex.",
+              "Gate market polling by exchange trading hours (e.g., NSE IST 09:15–15:30 Mon–Fri) to preserve free quota."
+            ],
+            code: `function isNseMarketOpenIST() {
+  const ist = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+  const day = ist.getDay();
+  const mins = ist.getHours() * 60 + ist.getMinutes();
+  return day >= 1 && day <= 5 && mins >= 555 && mins <= 930;
+}`,
+            criteria: [
+              "Live candles/ticks across 5+ assets without CORS errors.",
+              "Session gating skips closed market hours cleanly.",
+              "Public GitHub repo with clear commit history."
+            ]
+          },
+          {
+            id: "SPRINT-2",
+            num: 2,
+            title: "Quantitative Feature Engineering",
+            objective: "Implement intraday VWAP ±2σ bands, Relative Volume (RVOL), ATR-normalized momentum, Cumulative Volume Delta (CVD), and rolling Hurst Exponent regime detection in JavaScript.",
+            artifact: "Modular src/features.js + live console/UI readout matching reference values.",
+            steps: [
+              "Implement session VWAP and ±2 standard deviation bands in src/features.js.",
+              "Compute RVOL, 14-bar ATR-normalized momentum, and tick-signed CVD.",
+              "Calculate rolling Hurst Exponent to classify TRENDING (>0.55) vs MEAN_REVERTING (<0.45)."
+            ],
+            code: `export function getRegimeLabel(hurst) {
+  if (hurst > 0.55) return "TRENDING";
+  if (hurst < 0.45) return "MEAN_REVERTING";
+  return "NEUTRAL_NOISE";
+}`,
+            criteria: [
+              "Modular src/features.js with safe edge-case handling (no NaN).",
+              "Displays VWAP bands, RVOL, CVD, and Hurst regime."
+            ]
+          },
+          {
+            id: "SPRINT-3",
+            num: 3,
+            title: "Online ML & Triple-Barrier Grading",
+            objective: "Build an in-browser weighted logistic regression model that predicts next-bar direction and grades outcomes using Triple-Barrier Labeling instead of noisy single-candle color.",
+            artifact: "Modular src/model.js producing calibrated probability scores and WAIT gates.",
+            steps: [
+              "Compute sigmoid probability p = 1 / (1 + Math.exp(-z)) over standardized intraday features.",
+              "Output WAIT when probability sits inside the uncertain dead-zone (e.g., 0.42 to 0.58).",
+              "Grade closed trades with upper (+ATR), lower (-ATR), and vertical time barriers."
+            ],
+            code: `export function tripleBarrierGrade(entry, high, low, atr, dir = "LONG") {
+  const target = dir === "LONG" ? entry + 1.5 * atr : entry - 1.5 * atr;
+  const stop = dir === "LONG" ? entry - 1.0 * atr : entry + 1.0 * atr;
+  if (dir === "LONG") {
+    if (high >= target) return 1;
+    if (low <= stop) return 0;
+  }
+  return 0.5;
+}`,
+            criteria: [
+              "Calibrated probabilities + explicit WAIT gating.",
+              "Triple-Barrier grading logic implemented in src/model.js."
+            ]
+          },
+          {
+            id: "SPRINT-4",
+            num: 4,
+            title: "Google Sheets Memory & Drift Protection",
+            objective: "Wire the app to a multi-tab Google Sheet (Predictions_Log, Model_Weights, Paper_Portfolio) using LockService, Champion-Challenger weight promotion, and a <48% rolling-accuracy circuit breaker.",
+            artifact: "Live Google Sheet showing auto-updated feature weights across bars.",
+            steps: [
+              "Log predictions, model weights, and paper trades to Google Sheets under LockService.",
+              "Implement L2-regularized online updates and Champion-Challenger promotion.",
+              "Trip a circuit breaker if rolling accuracy falls below 48%."
+            ],
+            code: `const lock = LockService.getScriptLock();
+lock.waitLock(10000);
+try {
+  // Update weights & enforce <48% rolling accuracy circuit breaker
+} finally {
+  lock.releaseLock();
+}`,
+            criteria: [
+              "LockService protects concurrent sheet writes.",
+              "Champion-Challenger weights + <48% circuit breaker working."
+            ]
+          },
+          {
+            id: "SPRINT-5",
+            num: 5,
+            title: "Dual-Mode UX & Morning Email Digest",
+            objective: "Build a plain-English Easy Buy/Sell view alongside a Quant Pro HTML5 Canvas chart, plus a 07:30 AM daily Apps Script trigger emailing yesterday's win rate and paper P&L.",
+            artifact: "Screenshot/log of automated 07:30 AM email digest + live dual-mode UI.",
+            steps: [
+              "Build Easy Mode (plain-English signal cards) and Quant Pro Mode (HTML5 Canvas chart).",
+              "Deduct realistic brokerage & slippage per paper trade.",
+              "Schedule a daily 07:30 AM time-based Apps Script trigger emailing win rate & paper P&L."
+            ],
+            code: `ScriptApp.newTrigger("sendMorningQuantDigest")
+  .timeBased().everyDays(1).atHour(7).nearMinute(30).create();`,
+            criteria: [
+              "Easy Mode + Quant Pro Canvas toggle working.",
+              "Brokerage/slippage deducted + 07:30 AM trigger configured."
+            ]
+          },
+          {
+            id: "SPRINT-6",
+            num: 6,
+            title: "GitHub Packaging & Capstone Audit",
+            objective: "Refactor into clean modules, write an architectural README.md with setup instructions and paper-ledger metrics, deploy live, and pass automated repo validation.",
+            artifact: "Public GitHub Repo URL + Live Hosted Demo URL.",
+            steps: [
+              "Organize /src, /apps-script, index.html, and README.md with zero exposed API keys.",
+              "Ensure 6+ incremental sprint commits in Git history.",
+              "Deploy live to GitHub Pages or Vercel and run the pre-submission validator."
+            ],
+            code: `# Capstone Audit Checklist
+- Public GitHub Repo + README.md verified
+- Live Demo URL deployed
+- All 6 sprints submitted & graded 75+ / 100`,
+            criteria: [
+              "Public repo with README.md verified via GitHub API.",
+              "Live deployed demo URL + all sprints submitted."
+            ]
+          }
+        ]
+      },
+      {
+        courseId: "INTERN-GROWTH-02",
+        shortTitle: "Track 02 • Growth & Workflow Systems",
+        title: "B2B Growth Funnels, Automation & Analytics Internship",
+        duration: "3 Weeks • 4 Sequential Sprints",
+        stack: ["SQL / Sheets", "Apps Script", "Funnel Analytics", "Landing Pages", "GitHub"],
+        description: "Future-ready Openbox track for building lead-capture funnels, automated Sheets/email pipelines, cohort conversion dashboards, and growth playbooks.",
+        sprints: [
+          {
+            id: "SPRINT-1",
+            num: 1,
+            title: "ICP, Offer Positioning & Funnel Blueprint",
+            objective: "Define a clear Ideal Customer Profile, high-conviction offer, and 4-stage conversion funnel in a public GitHub repo.",
+            artifact: "Public repo with funnel-architecture.md and landing page prototype.",
+            steps: [
+              "Document target persona pain points, value proposition, and conversion metrics.",
+              "Build a clean responsive landing page in index.html."
+            ],
+            code: `const funnelStages = ["Impression", "Click", "Lead", "Qualified_Call"];`,
+            criteria: ["Public GitHub repo with README.md", "Live landing page deployed"]
+          },
+          {
+            id: "SPRINT-2",
+            num: 2,
+            title: "Automated Lead Capture & Sheet CRM",
+            objective: "Connect web lead forms to Google Sheets via Apps Script with duplicate checks and instant confirmation emails.",
+            artifact: "Working Apps Script webhook logging leads to Google Sheets.",
+            steps: [
+              "Validate form fields and append timestamped lead rows.",
+              "Send automated confirmation email to new leads."
+            ],
+            code: `sheet.appendRow([new Date(), lead.name, lead.email, lead.source, "New"]);`,
+            criteria: ["Live endpoint ping verified", "Duplicate email check implemented"]
+          },
+          {
+            id: "SPRINT-3",
+            num: 3,
+            title: "Cohort Conversion & Retention Dashboard",
+            objective: "Build an interactive analytics dashboard tracking CAC, conversion rates by channel, and weekly retention.",
+            artifact: "Dashboard UI + sample dataset CSV/JSON in repo.",
+            steps: [
+              "Compute stage-to-stage conversion % and cost per acquisition.",
+              "Highlight top-performing acquisition channels."
+            ],
+            code: `const convRate = leads > 0 ? ((conversions / leads) * 100).toFixed(1) : "0.0";`,
+            criteria: ["Accurate funnel formulas", "Clear visual breakdown"]
+          },
+          {
+            id: "SPRINT-4",
+            num: 4,
+            title: "Growth Case Study & Capstone Pitch",
+            objective: "Publish a complete growth case study in README.md with metrics, experiments, and next-step recommendations.",
+            artifact: "Final GitHub Repo + Live Demo URL.",
+            steps: [
+              "Summarize experiment results and takeaways in README.md.",
+              "Verify live deployment and submit for mentor review."
+            ],
+            code: `# Growth Case Study Summary\n- Channel Mix\n- Conversion Lift\n- Next 30-Day Experiments`,
+            criteria: ["README.md complete", "Live URL verified"]
+          }
+        ]
+      }
+    ];
+
+    let sessionUser = JSON.parse(localStorage.getItem("obx_intern_user")) || null;
+    let activeTrackIndex = 0;
+    let activeSprintIndex = 0;
+    let authTabMode = "login";
+
+    // Store per track: { [courseId]: { [sprintId]: { status, githubRepo, liveDemo, appsScriptUrl, notes, autoScore, remark } } }
+    let allTrackStates = JSON.parse(localStorage.getItem("obx_intern_states")) || {};
+
+    let repoCheckResult = null;
+    let endpointPingOk = false;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSessionHeader();
+      renderTrackSelector();
+      selectTrack(0, false);
+      if (sessionUser && sessionUser.email) {
+        syncFromSheet();
+      }
+    });
+
+    function switchMainTab(tab) {
+      const internView = document.getElementById("view-internship");
+      const adminView = document.getElementById("view-admin");
+      const tabInternBtn = document.getElementById("tab-btn-internship");
+      const tabAdminBtn = document.getElementById("tab-btn-admin");
+
+      if (tab === "admin") {
+        if (!sessionUser || !["Admin", "Mentor"].includes(sessionUser.role)) return;
+        internView.classList.add("hidden");
+        adminView.classList.remove("hidden");
+        tabAdminBtn.className = "px-3.5 py-1.5 rounded-xl bg-amber-400 text-[#090d16] cursor-pointer transition";
+        tabInternBtn.className = "px-3.5 py-1.5 rounded-xl bg-[#111827] border border-[#1f2937] text-slate-300 hover:text-white cursor-pointer transition";
+        loadAdminStudio();
+      } else {
+        adminView.classList.add("hidden");
+        internView.classList.remove("hidden");
+        tabInternBtn.className = "px-3.5 py-1.5 rounded-xl bg-[#C5FF00] text-[#090d16] cursor-pointer transition";
+        if (sessionUser && ["Admin", "Mentor"].includes(sessionUser.role)) {
+          tabAdminBtn.className = "px-3.5 py-1.5 rounded-xl bg-[#111827] border border-amber-500/40 text-amber-400 hover:bg-amber-500/10 cursor-pointer transition";
+        }
+      }
+    }
+
+    function renderSessionHeader() {
+      const pill = document.getElementById("user-pill");
+      const loginBtn = document.getElementById("open-auth-btn");
+      const logoutBtn = document.getElementById("logout-btn");
+      const guestBanner = document.getElementById("guest-banner");
+      const adminTabBtn = document.getElementById("tab-btn-admin");
+
+      if (sessionUser && sessionUser.email) {
+        pill.classList.remove("hidden");
+        document.getElementById("user-name-display").textContent = sessionUser.name || sessionUser.email;
+        document.getElementById("user-role-badge").textContent = sessionUser.role || "Student";
+        loginBtn.classList.add("hidden");
+        logoutBtn.classList.remove("hidden");
+        guestBanner.classList.add("hidden");
+
+        if (["Admin", "Mentor"].includes(sessionUser.role)) {
+          adminTabBtn.classList.remove("hidden");
+        } else {
+          adminTabBtn.classList.add("hidden");
+        }
+      } else {
+        pill.classList.add("hidden");
+        loginBtn.classList.remove("hidden");
+        logoutBtn.classList.add("hidden");
+        guestBanner.classList.remove("hidden");
+        adminTabBtn.classList.add("hidden");
+      }
+    }
+
+    function openAuthModal(mode = "login") {
+      setAuthTab(mode);
+      document.getElementById("auth-err-msg").textContent = "";
+      document.getElementById("auth-modal").classList.remove("hidden");
+    }
+
+    function setAuthTab(mode) {
+      authTabMode = mode;
+      const isReg = mode === "register";
+      document.getElementById("reg-name-box").classList.toggle("hidden", !isReg);
+      document.getElementById("reg-gh-box").classList.toggle("hidden", !isReg);
+      document.getElementById("auth-submit-btn").textContent = isReg ? "Create Account & Sync" : "Sign In";
+      document.getElementById("mode-login-btn").className = !isReg
+        ? "py-2 rounded-lg text-xs font-extrabold bg-[#C5FF00] text-[#090d16] cursor-pointer"
+        : "py-2 rounded-lg text-xs font-bold text-slate-400 cursor-pointer";
+      document.getElementById("mode-reg-btn").className = isReg
+        ? "py-2 rounded-lg text-xs font-extrabold bg-[#C5FF00] text-[#090d16] cursor-pointer"
+        : "py-2 rounded-lg text-xs font-bold text-slate-400 cursor-pointer";
+    }
+
+    async function submitAuthForm(e) {
+      e.preventDefault();
+      const btn = document.getElementById("auth-submit-btn");
+      const errMsg = document.getElementById("auth-err-msg");
+      btn.disabled = true;
+      btn.textContent = "Connecting to Sheet...";
+      errMsg.textContent = "";
+
+      const payload = {
+        action: authTabMode,
+        name: document.getElementById("auth-inp-name").value.trim(),
+        email: document.getElementById("auth-inp-email").value.trim(),
+        password: document.getElementById("auth-inp-pass").value.trim(),
+        github: document.getElementById("auth-inp-gh").value.trim()
+      };
+
+      try {
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.status === "success") {
+          sessionUser = data.user;
+          localStorage.setItem("obx_intern_user", JSON.stringify(sessionUser));
+
+          const activeTrack = INTERNSHIP_TRACKS[activeTrackIndex];
+          if (data.sprints) {
+            allTrackStates[activeTrack.courseId] = data.sprints;
+            localStorage.setItem("obx_intern_states", JSON.stringify(allTrackStates));
+          }
+
+          document.getElementById("auth-modal").classList.add("hidden");
+          renderSessionHeader();
+          renderTrackSelector();
+          selectTrack(activeTrackIndex, false);
+
+          if (["Admin", "Mentor"].includes(sessionUser.role)) {
+            switchMainTab("admin");
+          }
+        } else {
+          errMsg.textContent = data.message || "Authentication failed.";
+        }
+      } catch (err) {
+        errMsg.textContent = "Network error reaching Google Apps Script.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = authTabMode === "register" ? "Create Account & Sync" : "Sign In";
+      }
+    }
+
+    function logoutSession() {
+      sessionUser = null;
+      localStorage.removeItem("obx_intern_user");
+      renderSessionHeader();
+      switchMainTab("internship");
+    }
+
+    function getActiveTrack() {
+      return INTERNSHIP_TRACKS[activeTrackIndex];
+    }
+
+    function getActiveTrackSprintMap() {
+      const t = getActiveTrack();
+      if (!allTrackStates[t.courseId]) allTrackStates[t.courseId] = {};
+      return allTrackStates[t.courseId];
+    }
+
+    function renderTrackSelector() {
+      const grid = document.getElementById("track-selector-grid");
+      grid.innerHTML = INTERNSHIP_TRACKS.map((t, idx) => {
+        const selected = idx === activeTrackIndex;
+        const map = allTrackStates[t.courseId] || {};
+        const done = t.sprints.filter(sp => (map[sp.id]?.status || "").toUpperCase() === "APPROVED").length;
+        return `
+          <button onclick="selectTrack(${idx}, true)" class="text-left p-4 rounded-xl border transition cursor-pointer ${
+            selected
+              ? "bg-[#111827] border-[#C5FF00] shadow-md"
+              : "bg-[#111827]/60 border-[#1f2937] hover:border-slate-600"
+          }">
+            <div class="flex items-center justify-between text-[11px] font-mono-code mb-1">
+              <span class="${selected ? "text-[#C5FF00] font-bold" : "text-[#38bdf8]"}">${t.shortTitle}</span>
+              <span class="text-slate-400">${done}/${t.sprints.length} Approved</span>
+            </div>
+            <div class="text-sm font-extrabold text-white">${t.title}</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectTrack(idx, shouldSync = true) {
+      activeTrackIndex = idx;
+      activeSprintIndex = 0;
+      const t = getActiveTrack();
+
+      renderTrackSelector();
+      document.getElementById("track-code-badge").textContent = `TRACK ID: ${t.courseId}`;
+      document.getElementById("track-duration-badge").textContent = t.duration;
+      document.getElementById("track-hero-title").textContent = t.title;
+      document.getElementById("track-hero-desc").textContent = t.description;
+      document.getElementById("track-stack-tags").innerHTML = t.stack.map(tag =>
+        `<span class="px-3 py-1 rounded-lg text-xs font-mono-code font-semibold bg-[#090d16] border border-[#1f2937] text-[#38bdf8]">${tag}</span>`
+      ).join("");
+
+      selectSprint(0);
+      if (shouldSync && sessionUser && sessionUser.email) {
+        syncFromSheet();
+      }
+    }
+
+    async function syncFromSheet() {
+      if (!sessionUser || !sessionUser.email) return;
+      const t = getActiveTrack();
+      const btn = document.getElementById("refresh-sheet-btn");
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Syncing`;
+
+      try {
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "get_state",
+            email: sessionUser.email,
+            courseId: t.courseId
+          })
+        });
+        const data = await res.json();
+        if (data.status === "success" && data.sprints) {
+          allTrackStates[t.courseId] = data.sprints;
+          localStorage.setItem("obx_intern_states", JSON.stringify(allTrackStates));
+          renderTrackSelector();
+          selectSprint(activeSprintIndex);
+        }
+      } catch (err) {
+        console.error("Sync failed:", err);
+      } finally {
+        btn.innerHTML = `<i class="fa-solid fa-rotate"></i> Sync Sheet`;
+      }
+    }
+
+    function renderSprintList() {
+      const t = getActiveTrack();
+      const map = getActiveTrackSprintMap();
+      const el = document.getElementById("sprint-list");
+
+      el.innerHTML = t.sprints.map((sp, i) => {
+        const st = (map[sp.id]?.status || "").toUpperCase();
+        const active = i === activeSprintIndex;
+        let icon = `<span class="font-mono-code text-[11px] text-slate-500">0${sp.num}</span>`;
+        if (st === "APPROVED") icon = `<i class="fa-solid fa-circle-check text-[#C5FF00]"></i>`;
+        else if (st === "PENDING_REVIEW") icon = `<i class="fa-solid fa-clock text-[#38bdf8]"></i>`;
+
+        return `
+          <button onclick="selectSprint(${i})" class="w-full text-left p-3.5 rounded-xl border transition cursor-pointer ${
+            active ? "bg-[#111827] border-[#C5FF00] shadow" : "bg-[#111827]/70 border-[#1f2937] hover:border-slate-600"
+          }">
+            <div class="flex items-center justify-between text-[10px] font-mono-code font-bold mb-1">
+              <span class="${active ? "text-[#C5FF00]" : "text-slate-400"}">${sp.id}</span>
+              ${icon}
+            </div>
+            <div class="text-xs font-bold text-white">${sp.title}</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectSprint(i) {
+      activeSprintIndex = i;
+      repoCheckResult = null;
+      endpointPingOk = false;
+      renderSprintList();
+
+      const t = getActiveTrack();
+      const sp = t.sprints[i];
+      const map = getActiveTrackSprintMap();
+      const saved = map[sp.id] || {};
+      const st = (saved.status || "NOT_SUBMITTED").toUpperCase();
+
+      document.getElementById("sp-tag").textContent = `${t.courseId} • SPRINT ${sp.num} OF ${t.sprints.length}`;
+      document.getElementById("sp-title").textContent = sp.title;
+      document.getElementById("sp-objective").textContent = sp.objective;
+      document.getElementById("sp-artifact").textContent = sp.artifact;
+      document.getElementById("sp-steps").innerHTML = sp.steps.map(x => `<li>${x}</li>`).join("");
+      document.getElementById("sp-code").textContent = sp.code;
+      document.getElementById("sp-criteria").innerHTML = sp.criteria.map(c =>
+        `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-[#C5FF00] mt-0.5"></i><span>${c}</span></li>`
+      ).join("");
+
+      const badge = document.getElementById("sp-status-badge");
+      if (st === "APPROVED") {
+        badge.textContent = "✓ APPROVED";
+        badge.className = "px-3 py-1 rounded-lg text-xs font-mono-code font-bold bg-[#C5FF00]/15 text-[#C5FF00] border border-[#C5FF00]/30";
+      } else if (st === "PENDING_REVIEW") {
+        badge.textContent = "● PENDING REVIEW";
+        badge.className = "px-3 py-1 rounded-lg text-xs font-mono-code font-bold bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/30";
+      } else {
+        badge.textContent = "NOT SUBMITTED";
+        badge.className = "px-3 py-1 rounded-lg text-xs font-mono-code font-bold bg-[#090d16] text-slate-400 border border-[#1f2937]";
+      }
+
+      document.getElementById("inp-gh-url").value = saved.githubRepo || "";
+      document.getElementById("inp-demo-url").value = saved.liveDemo || "";
+      document.getElementById("inp-gas-url").value = saved.appsScriptUrl || "";
+      document.getElementById("inp-notes").value = saved.notes || "";
+      document.getElementById("gh-check-result").classList.add("hidden");
+      document.getElementById("gas-ping-result").classList.add("hidden");
+      document.getElementById("submit-status-msg").textContent = "";
+
+      const remarkBox = document.getElementById("sp-mentor-remark");
+      if (saved.remark) {
+        remarkBox.classList.remove("hidden");
+        remarkBox.innerHTML = `<strong><i class="fa-solid fa-comment-dots mr-1"></i> Mentor Remark:</strong> ${saved.remark}`;
+      } else {
+        remarkBox.classList.add("hidden");
+      }
+
+      updateAutoCheckScore();
+      updateTrackProgressUI();
+    }
+
+    function copySnippet() {
+      navigator.clipboard.writeText(document.getElementById("sp-code").textContent);
+      const btn = document.getElementById("copy-snippet-btn");
+      btn.innerHTML = `<i class="fa-solid fa-check mr-1"></i> Copied!`;
+      setTimeout(() => { btn.innerHTML = `<i class="fa-regular fa-copy mr-1"></i> Copy Snippet`; }, 2000);
+    }
+
+    function updateAutoCheckScore() {
+      let score = 0;
+      if (repoCheckResult && repoCheckResult.isPublic) score += 45;
+      if (repoCheckResult && repoCheckResult.hasReadme) score += 25;
+      if (document.getElementById("inp-demo-url").value.trim().startsWith("http")) score += 15;
+      if (endpointPingOk) score += 15;
+      document.getElementById("auto-check-score").textContent = `Auto-Check Score: ${score}/100`;
+      return score;
+    }
+
+    async function checkGitHubRepo() {
+      const url = document.getElementById("inp-gh-url").value.trim();
+      const box = document.getElementById("gh-check-result");
+      const btn = document.getElementById("btn-verify-gh");
+      const m = url.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/?#]+)/i);
+
+      if (!m) {
+        box.classList.remove("hidden");
+        box.className = "mt-2 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs font-mono-code text-rose-400";
+        box.textContent = "✕ Enter a valid public GitHub repo URL (https://github.com/owner/repo).";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Verifying...";
+
+      try {
+        const rRes = await fetch(`https://api.github.com/repos/${m[1]}/${m[2].replace(/\.git$/i, "")}`);
+        if (!rRes.ok) throw new Error("Repo not found or private.");
+        const rJson = await rRes.json();
+
+        const readmeRes = await fetch(`https://api.github.com/repos/${m[1]}/${m[2].replace(/\.git$/i, "")}/readme`);
+        repoCheckResult = {
+          isPublic: !rJson.private,
+          hasReadme: readmeRes.ok,
+          stars: rJson.stargazers_count || 0
         };
 
-        // Tab Switch Logic Router
-        function switchTab(tabId) {
-            // Update terminal visual frames
-            document.getElementById('terminal-title').innerText = tabData[tabId].title;
-            document.getElementById('terminal-status').innerText = "Pipeline Status: " + tabData[tabId].status;
-            document.getElementById('terminal-content').innerHTML = tabData[tabId].content;
+        box.classList.remove("hidden");
+        box.className = "mt-2 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono-code text-emerald-300";
+        box.textContent = `✓ Public Repo Verified (${m[1]}/${rJson.name}) • README.md: ${repoCheckResult.hasReadme ? "Yes ✓" : "Missing ✕"} • ★ ${repoCheckResult.stars}`;
+      } catch (err) {
+        repoCheckResult = null;
+        box.classList.remove("hidden");
+        box.className = "mt-2 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs font-mono-code text-rose-400";
+        box.textContent = "✕ " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-brands fa-github mr-1.5"></i>Verify Repo`;
+        updateAutoCheckScore();
+      }
+    }
 
-            // Reset controller style states
-            document.querySelectorAll('.tab-btn').forEach((btn, index) => {
-                const currentId = index + 1;
-                const numBadge = document.getElementById(`step-num-${currentId}`);
-                
-                if (currentId === tabId) {
-                    btn.classList.add('bg-blue-600/10', 'border-blue-500/30');
-                    btn.classList.remove('bg-[var(--card)]', 'border-slate-200', 'dark:border-white/5');
-                    numBadge.className = "heading-font text-lg font-bold text-blue-500 bg-blue-500/10 px-2.5 py-1 rounded border border-blue-500/20";
-                } else {
-                    btn.classList.remove('bg-blue-600/10', 'border-blue-500/30');
-                    btn.classList.add('bg-[var(--card)]', 'border-slate-200', 'dark:border-white/5');
-                    numBadge.className = "heading-font text-lg font-bold text-[var(--muted-text)] bg-[var(--muted-bg)] px-2.5 py-1 rounded border border-transparent";
-                }
-            });
+    async function pingEndpoint() {
+      const gasUrl = document.getElementById("inp-gas-url").value.trim();
+      const box = document.getElementById("gas-ping-result");
+      const btn = document.getElementById("btn-ping-gas");
+
+      if (!gasUrl.startsWith("https://script.google.com/")) {
+        box.classList.remove("hidden");
+        box.className = "mt-2 p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-[11px] font-mono-code text-rose-400";
+        box.textContent = "✕ Enter a valid Google Apps Script /exec URL.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Pinging...";
+
+      try {
+        const u = new URL(gasUrl);
+        u.searchParams.set("action", "health");
+        u.searchParams.set("ping", "1");
+        const res = await fetch(u.toString());
+        const json = await res.json();
+        endpointPingOk = true;
+        box.classList.remove("hidden");
+        box.className = "mt-2 p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-mono-code text-emerald-300";
+        box.textContent = `✓ Endpoint Online • JSON (${json.status || "ok"})`;
+      } catch (err) {
+        endpointPingOk = false;
+        box.classList.remove("hidden");
+        box.className = "mt-2 p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-[11px] font-mono-code text-rose-400";
+        box.textContent = "✕ Endpoint ping failed.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Ping Endpoint";
+        updateAutoCheckScore();
+      }
+    }
+
+    async function submitSprintWork(e) {
+      e.preventDefault();
+      if (!sessionUser || !sessionUser.email) {
+        openAuthModal("login");
+        return;
+      }
+
+      const t = getActiveTrack();
+      const sp = t.sprints[activeSprintIndex];
+      const githubRepo = document.getElementById("inp-gh-url").value.trim();
+      const liveDemo = document.getElementById("inp-demo-url").value.trim();
+      const appsScriptUrl = document.getElementById("inp-gas-url").value.trim();
+      const notes = document.getElementById("inp-notes").value.trim();
+      const autoScore = updateAutoCheckScore();
+
+      const btn = document.getElementById("btn-submit-sprint");
+      const msg = document.getElementById("submit-status-msg");
+      btn.disabled = true;
+      btn.textContent = "Saving to Sheet...";
+
+      try {
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "submit_sprint",
+            email: sessionUser.email,
+            name: sessionUser.name || sessionUser.email,
+            courseId: t.courseId,
+            sprintId: sp.id,
+            githubRepo,
+            liveDemo,
+            appsScriptUrl,
+            notes,
+            autoScore
+          })
+        });
+        const data = await res.json();
+        if (data.status === "success") {
+          if (data.sprints) {
+            allTrackStates[t.courseId] = data.sprints;
+          } else {
+            const map = getActiveTrackSprintMap();
+            map[sp.id] = { status: "PENDING_REVIEW", githubRepo, liveDemo, appsScriptUrl, notes, autoScore };
+          }
+          localStorage.setItem("obx_intern_states", JSON.stringify(allTrackStates));
+          msg.className = "text-xs font-mono-code font-semibold text-[#C5FF00]";
+          msg.textContent = `✓ ${sp.id} submitted to Openbox Sheet!`;
+          renderTrackSelector();
+          selectSprint(activeSprintIndex);
+        } else {
+          msg.className = "text-xs font-mono-code font-semibold text-rose-400";
+          msg.textContent = "✕ " + (data.message || "Error");
         }
+      } catch (err) {
+        msg.className = "text-xs font-mono-code font-semibold text-rose-400";
+        msg.textContent = "✕ Network error.";
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Submit Sprint to Sheet`;
+      }
+    }
 
-        // Global Light / Dark Mode Workspace Switch Switcher Engine
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        themeToggleBtn.addEventListener('click', function() {
-            if (document.documentElement.classList.contains('dark')) {
-                document.documentElement.classList.remove('dark');
-                localStorage.setItem('theme', 'light');
-            } else {
-                document.documentElement.classList.add('dark');
-                localStorage.setItem('theme', 'dark');
-            }
-        });
+    function updateTrackProgressUI() {
+      const t = getActiveTrack();
+      const map = getActiveTrackSprintMap();
+      const approved = t.sprints.filter(sp => (map[sp.id]?.status || "").toUpperCase() === "APPROVED").length;
+      const total = t.sprints.length;
+      const pct = Math.round((approved / total) * 100);
 
-        // Initialize display frame on step 1 on page boot up
-        document.addEventListener('DOMContentLoaded', () => {
-            switchTab(1);
+      document.getElementById("track-progress-label").textContent = `${approved}/${total} Verified`;
+      document.getElementById("track-progress-bar").style.width = `${pct}%`;
+
+      document.getElementById("track-sprint-summary").innerHTML = t.sprints.map(sp => {
+        const st = (map[sp.id]?.status || "").toUpperCase();
+        const tag = st === "APPROVED"
+          ? `<span class="text-[#C5FF00] font-bold">✓ APPROVED</span>`
+          : st === "PENDING_REVIEW"
+            ? `<span class="text-[#38bdf8]">● PENDING</span>`
+            : `<span class="text-slate-600">○ OPEN</span>`;
+        return `<div class="flex justify-between"><span>${sp.id}</span>${tag}</div>`;
+      }).join("");
+
+      const certBtn = document.getElementById("claim-cert-btn");
+      const banner = document.getElementById("track-cert-banner");
+      if (approved === total) {
+        certBtn.disabled = false;
+        certBtn.className = "w-full py-2.5 px-4 rounded-xl text-xs lime-btn cursor-pointer";
+        certBtn.innerHTML = `<i class="fa-solid fa-award mr-1.5"></i> Download Track Certificate`;
+        banner.classList.remove("hidden");
+      } else {
+        certBtn.disabled = true;
+        certBtn.className = "w-full py-2.5 px-4 rounded-xl text-xs font-extrabold bg-[#111827] border border-[#1f2937] text-slate-500 cursor-not-allowed";
+        certBtn.innerHTML = `<i class="fa-solid fa-lock mr-1.5"></i> ${total - approved} Sprint(s) Left for Certificate`;
+        banner.classList.add("hidden");
+      }
+    }
+
+    // ========================================================================
+    // CERTIFICATE & LINKEDIN SHARE GENERATOR
+    // ========================================================================
+    function getCertificateCode() {
+      const t = getActiveTrack();
+      const seed = (sessionUser?.email || "openbox") + t.courseId;
+      return "OBX-" + btoa(seed).replace(/[^A-Z0-9]/gi, "").slice(0, 8).toUpperCase();
+    }
+
+    function getSubmittedRepo() {
+      const map = getActiveTrackSprintMap();
+      const keys = Object.keys(map).reverse();
+      for (const k of keys) {
+        if (map[k]?.githubRepo) return map[k].githubRepo;
+      }
+      return "https://github.com/aviral-hub/openboxgrowthpartner";
+    }
+
+    function buildShareText() {
+      const t = getActiveTrack();
+      const code = getCertificateCode();
+      const repo = getSubmittedRepo();
+      const tags = t.stack.map(s => "#" + s.replace(/[^a-zA-Z0-9]/g, "")).join(" ");
+      return `Excited to share that I completed the "${t.title}" virtual internship track with Openbox Growth Partner!\n\nGitHub Deliverable: ${repo}\nCredential ID: ${code}\n\n#OpenboxGrowthPartner #VirtualInternship #ProofOfWork ${tags}`;
+    }
+
+    function copyLinkedInPost() {
+      navigator.clipboard.writeText(buildShareText());
+      const btn = document.getElementById("copy-li-btn");
+      if (btn) {
+        btn.innerHTML = `<i class="fa-solid fa-check"></i> Copied!`;
+        setTimeout(() => { btn.innerHTML = `<i class="fa-brands fa-linkedin"></i> Copy LinkedIn Post`; }, 2000);
+      }
+    }
+
+    function openCertificateModal() {
+      const t = getActiveTrack();
+      const code = getCertificateCode();
+      const repo = getSubmittedRepo();
+      const learner = (sessionUser?.name || "Openbox Intern").toUpperCase();
+      const dateStr = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
+      document.getElementById("cert-li-caption").textContent = buildShareText();
+      document.getElementById("cert-modal").classList.remove("hidden");
+
+      const canvas = document.getElementById("cert-canvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+
+      ctx.fillStyle = "#090d16";
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = "#C5FF00";
+      ctx.lineWidth = 5;
+      ctx.strokeRect(42, 42, W - 84, H - 84);
+
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(60, 60, W - 120, H - 120);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#C5FF00";
+      ctx.font = "800 22px 'JetBrains Mono', monospace";
+      ctx.fillText("OPENBOX GROWTH PARTNER • VERIFIED INTERNSHIP", W / 2, 140);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 48px 'Inter', sans-serif";
+      ctx.fillText("CERTIFICATE OF INTERNSHIP", W / 2, 220);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "500 20px 'Inter', sans-serif";
+      ctx.fillText("Awarded to", W / 2, 290);
+
+      ctx.fillStyle = "#C5FF00";
+      ctx.font = "800 56px 'Inter', sans-serif";
+      ctx.fillText(learner, W / 2, 370);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "500 20px 'Inter', sans-serif";
+      ctx.fillText("for completing all required sprints and deliverables in", W / 2, 445);
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "800 30px 'Inter', sans-serif";
+      ctx.fillText(t.title, W / 2, 502);
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "600 15px 'JetBrains Mono', monospace";
+      ctx.fillText(`Deliverable: ${repo}`, W / 2, 575);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 17px 'JetBrains Mono', monospace";
+      ctx.fillText(`ISSUED: ${dateStr}`, 110, 770);
+      ctx.fillStyle = "#C5FF00";
+      ctx.fillText(`CREDENTIAL ID: ${code}`, 110, 802);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 22px 'Inter', sans-serif";
+      ctx.fillText("Aviral Pathak", W - 110, 775);
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "600 15px 'Inter', sans-serif";
+      ctx.fillText("Openbox Growth Partner", W - 110, 805);
+    }
+
+    function downloadCertPng() {
+      const link = document.createElement("a");
+      link.download = `Openbox_Internship_Certificate_${getCertificateCode()}.png`;
+      link.href = document.getElementById("cert-canvas").toDataURL("image/png", 1.0);
+      link.click();
+    }
+
+    // ========================================================================
+    // ADMIN & MENTOR STUDIO CONTROLLERS
+    // ========================================================================
+    async function loadAdminStudio() {
+      if (!sessionUser || !["Admin", "Mentor"].includes(sessionUser.role)) return;
+      const bar = document.getElementById("admin-status-bar");
+      bar.textContent = "Loading submissions & users from Google Sheet...";
+
+      if (sessionUser.role === "Admin") {
+        document.getElementById("admin-users-section").classList.remove("hidden");
+      } else {
+        document.getElementById("admin-users-section").classList.add("hidden");
+      }
+
+      try {
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "admin_dashboard", staffEmail: sessionUser.email })
         });
-    </script>
+        const data = await res.json();
+        if (data.status === "success") {
+          bar.textContent = `✓ Synced ${data.submissions.length} submissions & ${data.users.length} users.`;
+          renderAdminSubmissionsTable(data.submissions || []);
+          if (sessionUser.role === "Admin") renderAdminUsersTable(data.users || []);
+        } else {
+          bar.textContent = "✕ " + (data.message || "Error");
+        }
+      } catch (err) {
+        bar.textContent = "✕ Failed to load admin studio data.";
+      }
+    }
+
+    function renderAdminSubmissionsTable(list) {
+      const tbody = document.getElementById("admin-subs-tbody");
+      tbody.innerHTML = list.map(row => {
+        const isApp = (row.status || "").toUpperCase() === "APPROVED";
+        return `
+          <tr>
+            <td class="p-3.5">
+              <div class="font-bold text-white">${row.name}</div>
+              <div class="text-[11px] text-slate-400">${row.email}</div>
+            </td>
+            <td class="p-3.5 font-mono-code">
+              <div class="text-[#38bdf8] font-bold">${row.sprintId}</div>
+              <div class="text-[11px] text-slate-400">Score: ${row.autoScore || 0}/100</div>
+            </td>
+            <td class="p-3.5 space-y-1">
+              ${row.githubRepo ? `<a href="${row.githubRepo}" target="_blank" class="block text-[#C5FF00] underline">GitHub Repo ↗</a>` : ""}
+              ${row.liveDemo ? `<a href="${row.liveDemo}" target="_blank" class="block text-[#38bdf8] underline">Live Demo ↗</a>` : ""}
+              <div class="text-[11px] text-slate-400 max-w-xs truncate">${row.notes || ""}</div>
+            </td>
+            <td class="p-3.5">
+              <input id="rem-${row.rowIndex}" type="text" value="${(row.remark || "").replace(/"/g, "&quot;")}" placeholder="Add mentor feedback..."
+                class="w-48 px-2.5 py-1.5 rounded-lg bg-[#090d16] border border-[#1f2937] text-white" />
+            </td>
+            <td class="p-3.5 space-y-1.5">
+              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono-code font-bold ${isApp ? "bg-[#C5FF00]/15 text-[#C5FF00]" : "bg-amber-500/15 text-amber-300"}">${row.status}</span>
+              <div class="flex gap-1.5">
+                <button onclick="reviewSubmission(${row.rowIndex}, '${row.email}', '${row.sprintId}', 'APPROVED')" class="px-2.5 py-1 rounded bg-[#C5FF00] text-[#090d16] font-extrabold cursor-pointer">Approve</button>
+                <button onclick="reviewSubmission(${row.rowIndex}, '${row.email}', '${row.sprintId}', 'REVISION_NEEDED')" class="px-2.5 py-1 rounded bg-rose-600 text-white font-bold cursor-pointer">Revise</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function reviewSubmission(rowIndex, studentEmail, sprintId, newStatus) {
+      const remark = document.getElementById(`rem-${rowIndex}`).value.trim();
+      await fetch(GAS_WEB_APP_URL, {
+        method: "POST",
+        body: JSON.stringify({
+          action: "admin_review_sprint",
+          staffEmail: sessionUser.email,
+          rowIndex,
+          studentEmail,
+          sprintId,
+          newStatus,
+          remark
+        })
+      });
+      loadAdminStudio();
+    }
+
+    function renderAdminUsersTable(users) {
+      const tbody = document.getElementById("admin-users-tbody");
+      tbody.innerHTML = users.map(u => `
+        <tr>
+          <td class="p-3.5">
+            <div class="font-bold text-white">${u.name}</div>
+            <div class="text-[11px] text-slate-400">${u.email}</div>
+          </td>
+          <td class="p-3.5">${u.github ? `<a href="${u.github}" target="_blank" class="text-[#38bdf8] underline">GitHub ↗</a>` : "<span class='text-slate-500'>—</span>"}</td>
+          <td class="p-3.5">
+            <select onchange="updateUserField(${u.rowIndex}, 'newRole', this.value)" class="px-2.5 py-1.5 rounded-lg bg-[#090d16] border border-[#1f2937] text-white font-bold">
+              <option value="Student" ${u.role === "Student" ? "selected" : ""}>Student</option>
+              <option value="Mentor" ${u.role === "Mentor" ? "selected" : ""}>Mentor</option>
+              <option value="Admin" ${u.role === "Admin" ? "selected" : ""}>Admin</option>
+            </select>
+          </td>
+          <td class="p-3.5">
+            <select onchange="updateUserField(${u.rowIndex}, 'newStatus', this.value)" class="px-2.5 py-1.5 rounded-lg bg-[#090d16] border border-[#1f2937] text-white font-bold">
+              <option value="Active" ${u.status === "Active" ? "selected" : ""}>Active</option>
+              <option value="Suspended" ${u.status === "Suspended" ? "selected" : ""}>Suspended</option>
+            </select>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function updateUserField(rowIndex, field, val) {
+      await fetch(GAS_WEB_APP_URL, {
+        method: "POST",
+        body: JSON.stringify({
+          action: "admin_update_user",
+          staffEmail: sessionUser.email,
+          rowIndex,
+          [field]: val
+        })
+      });
+      document.getElementById("admin-status-bar").textContent = "✓ User updated in Google Sheet.";
+    }
+
+    async function adminAddUser(e) {
+      e.preventDefault();
+      await fetch(GAS_WEB_APP_URL, {
+        method: "POST",
+        body: JSON.stringify({
+          action: "admin_create_user",
+          staffEmail: sessionUser.email,
+          name: document.getElementById("new-u-name").value.trim(),
+          email: document.getElementById("new-u-email").value.trim(),
+          password: document.getElementById("new-u-pass").value.trim(),
+          role: document.getElementById("new-u-role").value
+        })
+      });
+      e.target.reset();
+      loadAdminStudio();
+    }
+  </script>
 </body>
-
 </html>
