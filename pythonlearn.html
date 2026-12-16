@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Openbox Learning Python | Trial-and-Error Top 100 Mastery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090b',
+            surface: '#121216',
+            panel: '#18181f',
+            lime: '#C5FF00',
+            electric: '#38bdf8'
+          },
+          fontFamily: {
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C5FF00; }
+    .code-editor {
+      tab-size: 4;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans min-h-screen flex flex-col selection:bg-lime selection:text-black">
+
+  <!-- TOP NAVIGATION -->
+  <header class="border-b border-zinc-800 bg-surface/90 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-[1600px] mx-auto px-4 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <a href="#" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 bg-lime text-black font-black flex items-center justify-center rounded text-sm tracking-tighter">OB</div>
+          <div>
+            <span class="font-bold tracking-tight text-white">OPENBOX</span>
+            <span class="text-xs font-mono text-lime ml-1 px-1.5 py-0.5 bg-lime/10 border border-lime/30 rounded">PYTHON 3</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-1 text-xs font-medium text-zinc-400">
+          <button onclick="switchTab('bootcamp')" id="nav-bootcamp" class="nav-btn px-3 py-1.5 rounded hover:text-white transition">0. Python Basics</button>
+          <button onclick="switchTab('top100')" id="nav-top100" class="nav-btn px-3 py-1.5 rounded bg-zinc-800 text-lime font-semibold">Prepare: Top 100 Codes</button>
+          <button onclick="switchTab('patterns')" id="nav-patterns" class="nav-btn px-3 py-1.5 rounded hover:text-white transition">Pattern Lab</button>
+          <button onclick="switchTab('relearn')" id="nav-relearn" class="nav-btn px-3 py-1.5 rounded hover:text-white transition flex items-center gap-1.5">
+            Mistake Relearn Vault
+            <span id="mistake-badge" class="bg-rose-500/20 text-rose-400 border border-rose-500/40 px-1.5 rounded-full text-[10px]">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Python Runtime Status -->
+        <div id="py-status" class="hidden sm:flex items-center gap-2 text-xs font-mono px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-amber-400">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          Loading Python Engine...
+        </div>
+
+        <!-- Apps Script Config -->
+        <button onclick="openModal('sync-modal')" title="Google Sheets Apps Script Sync" class="text-xs px-2.5 py-1.5 rounded bg-zinc-900 border border-zinc-700 hover:border-lime text-zinc-300 flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-table text-emerald-400"></i>
+          <span id="sync-status-label" class="hidden lg:inline">Sheet Sync</span>
+        </button>
+
+        <!-- Stats Pill -->
+        <div class="hidden sm:flex items-center gap-3 px-3 py-1 rounded bg-zinc-900 border border-zinc-800 text-xs font-mono">
+          <span class="text-lime"><i class="fa-solid fa-bolt mr-1"></i><span id="user-xp">0</span> XP</span>
+          <span class="text-zinc-600">|</span>
+          <span class="text-electric"><i class="fa-solid fa-check-double mr-1"></i><span id="user-solved">0</span>/100</span>
+        </div>
+
+        <!-- Auth Button -->
+        <button onclick="openModal('auth-modal')" id="auth-btn" class="px-3.5 py-1.5 rounded bg-lime text-black font-bold text-xs hover:bg-lime/90 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-user"></i>
+          <span id="auth-btn-text">Login / Sync</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-0">
+
+    <!-- LEFT SIDEBAR: CURRICULUM & TOP 100 EXPLORER -->
+    <aside class="lg:col-span-3 border-r border-zinc-800 bg-surface flex flex-col h-[calc(100vh-3.5rem)]">
+      <div class="p-3 border-b border-zinc-800 space-y-2">
+        <div class="relative">
+          <i class="fa-solid fa-search absolute left-3 top-2.5 text-zinc-500 text-xs"></i>
+          <input type="text" id="search-input" onkeyup="renderProblemList()" placeholder="Search Top 100 (e.g. Prime, Kadane, Diamond)..." class="w-full bg-obsidian border border-zinc-800 rounded pl-8 pr-3 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-lime" />
+        </div>
+        <select id="category-filter" onchange="renderProblemList()" class="w-full bg-obsidian border border-zinc-800 rounded px-2.5 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-lime">
+          <option value="ALL">All Tracks (Basics + Top 100 + Patterns)</option>
+          <option value="Basics">0. Python Basics (Trial & Error)</option>
+          <option value="Getting Started">1. Getting Started</option>
+          <option value="Working with Numbers">2. Working with Numbers</option>
+          <option value="Recursion">3. Codes for Recursion</option>
+          <option value="Arrays">4. Important Codes on Arrays</option>
+          <option value="Strings">5. Operations on Strings</option>
+          <option value="Advanced Arrays">6. Advanced Arrays</option>
+          <option value="Matrix">7. Codes related to Matrix</option>
+          <option value="Patterns">8. Star & Number Patterns</option>
+        </select>
+      </div>
+
+      <div id="problem-list" class="flex-1 overflow-y-auto divide-y divide-zinc-800/60">
+        <!-- Populated by JS -->
+      </div>
+    </aside>
+
+    <!-- CENTER: PROBLEM STATEMENT & CONCEPT GUIDE -->
+    <section class="lg:col-span-4 border-r border-zinc-800 bg-obsidian flex flex-col h-[calc(100vh-3.5rem)] overflow-y-auto p-5 space-y-5">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span id="prob-badge" class="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-electric/10 text-electric border border-electric/30">Getting Started</span>
+          <h1 id="prob-title" class="text-xl font-bold text-white mt-2">0.1 Variables, Input Math & Floor Division</h1>
+        </div>
+        <span id="prob-diff" class="text-xs font-mono px-2 py-1 rounded bg-zinc-900 border border-zinc-700 text-zinc-300">Bootcamp</span>
+      </div>
+
+      <!-- Problem Description -->
+      <div id="prob-desc" class="text-sm text-zinc-300 leading-relaxed space-y-3 bg-surface p-4 rounded-lg border border-zinc-800"></div>
+
+      <!-- Sample I/O -->
+      <div class="space-y-2">
+        <h3 class="text-xs font-mono uppercase text-zinc-400 tracking-wider">Test Cases & Constraints</h3>
+        <div id="prob-examples" class="bg-surface border border-zinc-800 rounded-lg p-3 font-mono text-xs text-zinc-300 space-y-1.5"></div>
+      </div>
+
+      <!-- TRIAL-AND-ERROR RELEARN ENGINE (DYNAMICALLY TRIGGERED ON MISTAKE) -->
+      <div id="relearn-card" class="hidden rounded-lg border-2 border-rose-500/60 bg-rose-950/20 p-4 space-y-3 transition-all">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2 text-rose-400 font-bold text-sm">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span id="relearn-error-title">Mistake Detected: Logic Error</span>
+          </div>
+          <span class="text-[10px] font-mono bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded">AUTO-RELEARN TRIGGERED</span>
+        </div>
+        <p id="relearn-explanation" class="text-xs text-zinc-200 leading-relaxed"></p>
+        <div class="bg-obsidian/90 border border-rose-500/30 rounded p-3">
+          <div class="text-[10px] font-mono text-lime uppercase mb-1">Concept Blueprint & Syntax Pattern:</div>
+          <pre id="relearn-blueprint" class="text-xs font-mono text-zinc-200 whitespace-pre-wrap"></pre>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-[11px] text-zinc-400"><i class="fa-solid fa-cloud-arrow-up text-emerald-400 mr-1"></i>Logged to MistakeLog Sheet</span>
+          <button onclick="applyHintCode()" class="text-xs px-2.5 py-1 rounded bg-rose-500 text-white font-semibold hover:bg-rose-600 transition">Load Guided Skeleton</button>
+        </div>
+      </div>
+
+      <!-- Concept Primer (Always Available) -->
+      <div class="bg-surface border border-zinc-800 rounded-lg p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-mono uppercase text-lime tracking-wider"><i class="fa-solid fa-lightbulb mr-1.5"></i>Python Concept Primer</h3>
+          <button onclick="toggleSolution()" class="text-[11px] text-zinc-400 hover:text-white underline">Reveal Reference Solution</button>
+        </div>
+        <p id="prob-concept" class="text-xs text-zinc-400 leading-relaxed"></p>
+        <pre id="prob-solution-box" class="hidden mt-2 p-3 bg-obsidian border border-zinc-700 rounded text-xs font-mono text-emerald-300 overflow-x-auto"></pre>
+      </div>
+    </section>
+
+    <!-- RIGHT: PRACTICAL PYTHON PLAYGROUND & CONSOLE -->
+    <section class="lg:col-span-5 bg-surface flex flex-col h-[calc(100vh-3.5rem)]">
+      <!-- Editor Toolbar -->
+      <div class="px-4 py-2.5 border-b border-zinc-800 flex items-center justify-between bg-panel">
+        <div class="flex items-center gap-2 text-xs font-mono text-zinc-400">
+          <i class="fa-brands fa-python text-lime"></i>
+          <span>solution.py</span>
+          <span id="attempt-counter" class="text-[11px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-300">Attempt #1</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="resetEditor()" class="px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-300 transition">
+            <i class="fa-solid fa-rotate-left mr-1"></i>Reset
+          </button>
+          <button onclick="runCode(false)" class="px-3 py-1 rounded bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-xs text-white font-semibold transition">
+            <i class="fa-solid fa-play text-electric mr-1"></i>Run Scratchpad
+          </button>
+          <button onclick="runCode(true)" class="px-3.5 py-1 rounded bg-lime hover:bg-lime/90 text-black text-xs font-bold transition shadow-lg shadow-lime/10">
+            <i class="fa-solid fa-vial-circle-check mr-1"></i>Verify & Sync
+          </button>
+        </div>
+      </div>
+
+      <!-- Code Textarea -->
+      <div class="flex-1 relative bg-obsidian">
+        <textarea id="code-editor" spellcheck="false" class="code-editor w-full h-full bg-obsidian text-zinc-100 p-4 text-sm focus:outline-none resize-none" placeholder="# Type your Python 3 code here..."></textarea>
+      </div>
+
+      <!-- Terminal Output -->
+      <div class="h-56 border-t border-zinc-800 bg-panel flex flex-col">
+        <div class="px-4 py-1.5 border-b border-zinc-800 flex items-center justify-between text-[11px] font-mono text-zinc-400">
+          <span><i class="fa-solid fa-terminal text-lime mr-1.5"></i>PRACTICAL GROUND OUTPUT & TEST VERDICT</span>
+          <button onclick="document.getElementById('console-output').innerHTML=''" class="hover:text-white">Clear</button>
+        </div>
+        <div id="console-output" class="flex-1 p-3 font-mono text-xs overflow-y-auto space-y-1.5 text-zinc-300">
+          <div class="text-zinc-500">Ready. Write Python code above and press <span class="text-lime">Verify & Sync</span> to test against edge cases.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- AUTH MODAL (LOGIN / REGISTER SYNCED TO GOOGLE SHEETS) -->
+  <div id="auth-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-surface border border-zinc-800 rounded-xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-white">Openbox Account Sync</h2>
+        <button onclick="closeModal('auth-modal')" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="text-xs text-zinc-400">Sign in or create an account to sync your solved Top 100 codes, XP streak, and mistake logs directly with Google Sheets.</p>
+
+      <div class="flex gap-2 p-1 bg-obsidian rounded-lg border border-zinc-800 text-xs font-semibold">
+        <button onclick="setAuthMode('login')" id="tab-login" class="flex-1 py-1.5 rounded bg-lime text-black">Login</button>
+        <button onclick="setAuthMode('register')" id="tab-register" class="flex-1 py-1.5 rounded text-zinc-400">Register</button>
+      </div>
+
+      <form onsubmit="submitAuth(event)" class="space-y-3">
+        <div id="name-field" class="hidden">
+          <label class="block text-xs text-zinc-400 mb-1">Full Name</label>
+          <input type="text" id="auth-name" placeholder="Aviral Pathak" class="w-full bg-obsidian border border-zinc-700 rounded px-3 py-2 text-sm text-white focus:border-lime focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Email Address</label>
+          <input type="email" id="auth-email" required placeholder="student@openbox.in" class="w-full bg-obsidian border border-zinc-700 rounded px-3 py-2 text-sm text-white focus:border-lime focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Password</label>
+          <input type="password" id="auth-pass" required placeholder="••••••••" class="w-full bg-obsidian border border-zinc-700 rounded px-3 py-2 text-sm text-white focus:border-lime focus:outline-none" />
+        </div>
+        <div id="auth-msg" class="text-xs text-rose-400 hidden"></div>
+        <button type="submit" id="auth-submit-btn" class="w-full py-2.5 rounded bg-lime text-black font-bold text-sm hover:bg-lime/90 transition">
+          Login & Sync Progress
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- APPS SCRIPT URL SETTINGS MODAL -->
+  <div id="sync-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-surface border border-zinc-800 rounded-xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-white"><i class="fa-solid fa-plug text-lime mr-2"></i>Google Apps Script Endpoint</h2>
+        <button onclick="closeModal('sync-modal')" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="text-xs text-zinc-400 leading-relaxed">
+        Paste your deployed Google Apps Script Web App URL (<code class="text-zinc-200">https://script.google.com/macros/s/.../exec</code>) to enable real-time database sync with your Google Sheet.
+      </p>
+      <input type="url" id="script-url-input" placeholder="https://script.google.com/macros/s/YOUR_DEPLOY_ID/exec" class="w-full bg-obsidian border border-zinc-700 rounded px-3 py-2 text-xs font-mono text-lime focus:outline-none focus:border-lime" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('sync-modal')" class="px-4 py-2 rounded bg-zinc-800 text-xs text-zinc-300">Cancel</button>
+        <button onclick="saveScriptUrl()" class="px-4 py-2 rounded bg-lime text-black font-bold text-xs">Save Endpoint</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM DATABASE (BASICS + PREPINSTA TOP 100 + PATTERNS)
+    // =========================================================================
+    const PROBLEMS = [
+      // --- TRACK 0: PYTHON BASICS (TRIAL & ERROR BOOTCAMP) ---
+      {
+        id: "PY-001",
+        category: "Basics",
+        title: "0.1 Variables, Input Math & Floor Division",
+        diff: "Bootcamp",
+        desc: "Return a tuple <code>(total, quotient, remainder)</code> for two integers <code>a</code> and <code>b</code>. Note: In Python, <code>/</code> gives a float while <code>//</code> gives integer floor division.",
+        examples: "solve(17, 5) -> (22, 3, 2)",
+        concept: "Use + for addition, // for integer division, and % (modulo) for remainder. Many beginners mistakenly use / instead of //.",
+        skeleton: "def solve(a, b):\n    # Compute sum, integer quotient, and remainder\n    total = a + b\n    quotient = ___\n    remainder = ___\n    return (total, quotient, remainder)",
+        solution: "def solve(a, b):\n    return (a + b, a // b, a % b)",
+        relearnRule: {
+          concept: "Integer Floor Division (//) vs True Division (/)",
+          explanation: "In Python 3, single slash (a / b) always produces a decimal float (e.g., 17 / 5 = 3.4). Use double slash (a // b) for whole-number quotients and % for remainders.",
+          blueprint: "quotient = a // b   # 17 // 5 -> 3\nremainder = a % b   # 17 % 5 -> 2"
+        },
+        tests: [
+          { call: "solve(17, 5)", expected: "(22, 3, 2)" },
+          { call: "solve(20, 4)", expected: "(24, 5, 0)" }
+        ]
+      },
+      {
+        id: "PY-002",
+        category: "Basics",
+        title: "0.2 Conditional Logic & Indentation Mastery",
+        diff: "Bootcamp",
+        desc: "Return <code>'Positive'</code> if <code>n > 0</code>, <code>'Negative'</code> if <code>n < 0</code>, and <code>'Zero'</code> if <code>n == 0</code>.",
+        examples: "solve(12) -> 'Positive' | solve(0) -> 'Zero'",
+        concept: "Python groups code blocks using 4-space indentation instead of curly braces {}. Always use == for comparison, never =.",
+        skeleton: "def solve(n):\n    if n > 0:\n        return 'Positive'\n    # Add elif and else blocks below\n",
+        solution: "def solve(n):\n    if n > 0:\n        return 'Positive'\n    elif n < 0:\n        return 'Negative'\n    return 'Zero'",
+        relearnRule: {
+          concept: "if / elif / else & 4-Space Indentation",
+          explanation: "Every colon (:) must be followed by an indented line (4 spaces). Use elif (not 'else if') for secondary conditions.",
+          blueprint: "if n > 0:\n    return 'Positive'\nelif n < 0:\n    return 'Negative'\nelse:\n    return 'Zero'"
+        },
+        tests: [
+          { call: "solve(15)", expected: "'Positive'" },
+          { call: "solve(-8)", expected: "'Negative'" },
+          { call: "solve(0)", expected: "'Zero'" }
+        ]
+      },
+      {
+        id: "PY-003",
+        category: "Basics",
+        title: "0.3 Loops, range() Boundaries & Accumulators",
+        diff: "Bootcamp",
+        desc: "Return the sum of all even numbers from <code>1</code> up to <code>n</code> (inclusive).",
+        examples: "solve(10) -> 30 (2 + 4 + 6 + 8 + 10)",
+        concept: "range(1, n) stops at n - 1! To include n, you MUST write range(1, n + 1).",
+        skeleton: "def solve(n):\n    total = 0\n    for i in range(1, n + 1):\n        # Check if i is even\n        pass\n    return total",
+        solution: "def solve(n):\n    return sum(i for i in range(2, n + 1, 2))",
+        relearnRule: {
+          concept: "Off-By-One Error in Python range(start, stop)",
+          explanation: "Python's range(1, n) excludes n. Always pass n + 1 as the stop argument when the problem says 'inclusive' or 'up to N'.",
+          blueprint: "for i in range(1, n + 1):\n    if i % 2 == 0:\n        total += i"
+        },
+        tests: [
+          { call: "solve(10)", expected: "30" },
+          { call: "solve(5)", expected: "6" }
+        ]
+      },
+
+      // --- TRACK 1: GETTING STARTED (TOP 100) ---
+      {
+        id: "TOP-01",
+        category: "Getting Started",
+        title: "Leap Year or Not",
+        diff: "★ Easy",
+        desc: "Return <code>True</code> if <code>year</code> is a leap year, else <code>False</code>. A year is a leap year if divisible by 400, OR divisible by 4 and NOT divisible by 100.",
+        examples: "solve(2024) -> True | solve(1900) -> False | solve(2000) -> True",
+        concept: "Century years like 1900 are NOT leap years unless divisible by 400.",
+        skeleton: "def solve(year):\n    # Write compound boolean condition\n    return False",
+        solution: "def solve(year):\n    return (year % 400 == 0) or (year % 4 == 0 and year % 100 != 0)",
+        relearnRule: {
+          concept: "Century Year Exception in Leap Year Logic",
+          explanation: "Checking only 'year % 4 == 0' fails on century years like 1900. Combine modulo checks with 'and' / 'or'.",
+          blueprint: "(year % 400 == 0) or (year % 4 == 0 and year % 100 != 0)"
+        },
+        tests: [
+          { call: "solve(2024)", expected: "True" },
+          { call: "solve(1900)", expected: "False" },
+          { call: "solve(2000)", expected: "True" }
+        ]
+      },
+      {
+        id: "TOP-02",
+        category: "Getting Started",
+        title: "Prime Number Check (Optimized √N)",
+        diff: "★ Easy",
+        desc: "Return <code>True</code> if integer <code>n</code> is prime, otherwise <code>False</code>. Remember: numbers less than 2 are not prime.",
+        examples: "solve(29) -> True | solve(1) -> False | solve(9) -> False",
+        concept: "Check divisors from 2 up to int(n**0.5) + 1. If any divides n evenly, return False.",
+        skeleton: "def solve(n):\n    if n < 2:\n        return False\n    # Loop up to square root of n\n    return True",
+        solution: "def solve(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True",
+        relearnRule: {
+          concept: "Prime Edge Cases (n < 2) & Square Root Bound",
+          explanation: "1 and negative numbers are not prime. Also ensure your loop includes int(n**0.5) + 1 so perfect squares like 9 or 25 are caught.",
+          blueprint: "if n < 2: return False\nfor i in range(2, int(n**0.5) + 1):\n    if n % i == 0: return False"
+        },
+        tests: [
+          { call: "solve(29)", expected: "True" },
+          { call: "solve(1)", expected: "False" },
+          { call: "solve(25)", expected: "False" }
+        ]
+      },
+      {
+        id: "TOP-03",
+        category: "Getting Started",
+        title: "Armstrong Number Check",
+        diff: "★☆ Medium",
+        desc: "An Armstrong number equals the sum of its own digits each raised to the power of the number of digits (e.g., 153 = 1³ + 5³ + 3³). Return <code>True</code> or <code>False</code>.",
+        examples: "solve(153) -> True | solve(9474) -> True | solve(123) -> False",
+        concept: "Convert n to string str(n) to easily find digit count len(s) and iterate over each digit.",
+        skeleton: "def solve(n):\n    digits = str(n)\n    power = len(digits)\n    # Sum each digit ** power\n",
+        solution: "def solve(n):\n    s = str(n)\n    p = len(s)\n    return sum(int(d) ** p for d in s) == n",
+        relearnRule: {
+          concept: "Dynamic Exponent len(str(n)) vs Hardcoded Cube",
+          explanation: "Armstrong numbers use the total digit count as the exponent (3 for 153, 4 for 9474)—not always 3!",
+          blueprint: "s = str(n)\np = len(s)\nreturn sum(int(ch) ** p for ch in s) == n"
+        },
+        tests: [
+          { call: "solve(153)", expected: "True" },
+          { call: "solve(9474)", expected: "True" },
+          { call: "solve(123)", expected: "False" }
+        ]
+      },
+      {
+        id: "TOP-04",
+        category: "Getting Started",
+        title: "Strong Number Check",
+        diff: "★★ Medium",
+        desc: "Return <code>True</code> if <code>n</code> is a <b>Strong Number</b> (sum of factorials of its digits equals <code>n</code>, e.g. 145 = 1! + 4! + 5!).",
+        examples: "solve(145) -> True | solve(40585) -> True | solve(12) -> False",
+        concept: "Use math.factorial(int(d)) for each digit in str(n) and compare the sum to n.",
+        skeleton: "import math\n\ndef solve(n):\n    # Sum math.factorial of each digit\n    pass",
+        solution: "import math\n\ndef solve(n):\n    return sum(math.factorial(int(d)) for d in str(n)) == n",
+        relearnRule: {
+          concept: "Digit Extraction & Factorial Accumulation",
+          explanation: "Convert n to str(n) or extract digits with while n > 0: digit = n % 10; n //= 10. Remember 0! = 1.",
+          blueprint: "import math\ntotal = sum(math.factorial(int(d)) for d in str(n))\nreturn total == n"
+        },
+        tests: [
+          { call: "solve(145)", expected: "True" },
+          { call: "solve(40585)", expected: "True" },
+          { call: "solve(123)", expected: "False" }
+        ]
+      },
+
+      // --- TRACK 2: WORKING WITH NUMBERS ---
+      {
+        id: "TOP-05",
+        category: "Working with Numbers",
+        title: "HCF (GCD) and LCM of Two Numbers",
+        diff: "★ Easy",
+        desc: "Return a tuple <code>(hcf, lcm)</code> for two positive integers <code>a</code> and <code>b</code> using the Euclidean algorithm.",
+        examples: "solve(12, 18) -> (6, 36)",
+        concept: "Euclidean algorithm: while b: a, b = b, a % b. Once HCF is found, LCM = (a * b) // hcf.",
+        skeleton: "def solve(a, b):\n    x, y = a, b\n    while y:\n        x, y = y, x % y\n    hcf = x\n    lcm = ___\n    return (hcf, lcm)",
+        solution: "def solve(a, b):\n    x, y = a, b\n    while y:\n        x, y = y, x % y\n    return (x, (a * b) // x)",
+        relearnRule: {
+          concept: "Euclidean Modulo Reduction & LCM Identity",
+          explanation: "Preserve original a and b before mutating variables in the Euclidean while loop so you can compute LCM = (a * b) // hcf.",
+          blueprint: "x, y = a, b\nwhile y: x, y = y, x % y\nlcm = (a * b) // x"
+        },
+        tests: [
+          { call: "solve(12, 18)", expected: "(6, 36)" },
+          { call: "solve(7, 5)", expected: "(1, 35)" }
+        ]
+      },
+      {
+        id: "TOP-06",
+        category: "Working with Numbers",
+        title: "Binary to Decimal Conversion",
+        diff: "★ Easy",
+        desc: "Given a binary string <code>b_str</code>, return its integer decimal value without using built-in <code>int(b_str, 2)</code>.",
+        examples: "solve('1011') -> 11",
+        concept: "Iterate through characters: res = res * 2 + int(bit).",
+        skeleton: "def solve(b_str):\n    decimal = 0\n    for bit in b_str:\n        # Shift left and add bit\n        pass\n    return decimal",
+        solution: "def solve(b_str):\n    decimal = 0\n    for bit in b_str:\n        decimal = decimal * 2 + int(bit)\n    return decimal",
+        relearnRule: {
+          concept: "Horner's Method for Base Conversion",
+          explanation: "Reading left-to-right, multiply the running result by the base (2) and add the current digit.",
+          blueprint: "for bit in b_str:\n    decimal = decimal * 2 + int(bit)"
+        },
+        tests: [
+          { call: "solve('1011')", expected: "11" },
+          { call: "solve('10000')", expected: "16" }
+        ]
+      },
+
+      // --- TRACK 3: RECURSION ---
+      {
+        id: "TOP-07",
+        category: "Recursion",
+        title: "Generate All Balanced Parentheses (N Pairs)",
+        diff: "★★☆ Hard",
+        desc: "Given <code>n</code> pairs of parentheses, return a sorted list of all combinations of well-formed parentheses.",
+        examples: "solve(2) -> ['(())', '()()']",
+        concept: "Backtrack with open_count and close_count. Add '(' if open < n; add ')' if close < open.",
+        skeleton: "def solve(n):\n    res = []\n    def backtrack(curr, open_c, close_c):\n        if len(curr) == 2 * n:\n            res.append(curr)\n            return\n        # Recurse for '(' and ')'\n    backtrack('', 0, 0)\n    return sorted(res)",
+        solution: "def solve(n):\n    res = []\n    def backtrack(curr, o, c):\n        if len(curr) == 2 * n:\n            res.append(curr)\n            return\n        if o < n:\n            backtrack(curr + '(', o + 1, c)\n        if c < o:\n            backtrack(curr + ')', o, c + 1)\n    backtrack('', 0, 0)\n    return sorted(res)",
+        relearnRule: {
+          concept: "Backtracking Invariant (close_count < open_count)",
+          explanation: "You can only place a closing bracket ')' when close_count < open_count; otherwise the string becomes invalid immediately.",
+          blueprint: "if o < n: backtrack(curr + '(', o + 1, c)\nif c < o: backtrack(curr + ')', o, c + 1)"
+        },
+        tests: [
+          { call: "solve(2)", expected: "['(())', '()()']" },
+          { call: "solve(3)", expected: "['((()))', '(()())', '(())()', '()(())', '()()()']" }
+        ]
+      },
+
+      // --- TRACK 4: ARRAYS ---
+      {
+        id: "TOP-08",
+        category: "Arrays",
+        title: "Second Smallest Element in Array",
+        diff: "★ Easy",
+        desc: "Return the second smallest distinct element in list <code>arr</code>. Return <code>None</code> if fewer than 2 distinct elements exist.",
+        examples: "solve([12, 13, 1, 10, 34, 1]) -> 10",
+        concept: "Track first = inf and second = inf in one O(N) pass, ensuring x != first.",
+        skeleton: "def solve(arr):\n    first = second = float('inf')\n    for x in arr:\n        # Update first and second\n        pass\n    return None if second == float('inf') else second",
+        solution: "def solve(arr):\n    first = second = float('inf')\n    for x in arr:\n        if x < first:\n            second, first = first, x\n        elif first < x < second:\n            second = x\n    return None if second == float('inf') else second",
+        relearnRule: {
+          concept: "Handling Duplicate Minimums in O(N) Scan",
+          explanation: "If the smallest number appears twice (like [1, 1, 10]), ensure your second condition checks 'first < x < second' so duplicate minimums don't overwrite second.",
+          blueprint: "if x < first:\n    second, first = first, x\nelif first < x < second:\n    second = x"
+        },
+        tests: [
+          { call: "solve([12, 13, 1, 10, 34, 1])", expected: "10" },
+          { call: "solve([5, 5, 5])", expected: "None" }
+        ]
+      },
+      {
+        id: "TOP-09",
+        category: "Arrays",
+        title: "Circular Array Rotation by K Positions (Right)",
+        diff: "★★ Medium",
+        desc: "Rotate list <code>arr</code> to the right by <code>k</code> positions and return the new list.",
+        examples: "solve([1, 2, 3, 4, 5], 2) -> [4, 5, 1, 2, 3]",
+        concept: "Always normalize k = k % len(arr) first! Then slice arr[-k:] + arr[:-k].",
+        skeleton: "def solve(arr, k):\n    if not arr:\n        return []\n    # Normalize k and slice\n",
+        solution: "def solve(arr, k):\n    if not arr:\n        return []\n    k %= len(arr)\n    return arr[-k:] + arr[:-k] if k else arr[:]",
+        relearnRule: {
+          concept: "Modulo Normalization (k % len(arr)) & Negative Slicing",
+          explanation: "When k > len(arr) or k == 0, raw slicing arr[-0:] returns the whole array instead of empty. Always normalize k %= n and guard k == 0.",
+          blueprint: "k %= len(arr)\nreturn arr[-k:] + arr[:-k] if k else arr[:]"
+        },
+        tests: [
+          { call: "solve([1, 2, 3, 4, 5], 2)", expected: "[4, 5, 1, 2, 3]" },
+          { call: "solve([1, 2, 3], 4)", expected: "[3, 1, 2]" }
+        ]
+      },
+
+      // --- TRACK 5: STRINGS ---
+      {
+        id: "TOP-10",
+        category: "Strings",
+        title: "Check Anagram Strings",
+        diff: "★ Easy",
+        desc: "Return <code>True</code> if strings <code>s1</code> and <code>s2</code> are anagrams (ignoring spaces and case), else <code>False</code>.",
+        examples: "solve('Listen', 'Silent') -> True",
+        concept: "Clean strings with .replace(' ', '').lower() and compare sorted() or frequency maps.",
+        skeleton: "def solve(s1, s2):\n    # Normalize case & spaces, then compare character counts\n    pass",
+        solution: "def solve(s1, s2):\n    c1 = sorted(s1.replace(' ', '').lower())\n    c2 = sorted(s2.replace(' ', '').lower())\n    return c1 == c2",
+        relearnRule: {
+          concept: "String Normalization Before Comparison",
+          explanation: "Uppercase letters ('L') have different ASCII values than lowercase ('l'). Always call .lower() and strip spaces before sorting.",
+          blueprint: "sorted(s1.replace(' ', '').lower()) == sorted(s2.replace(' ', '').lower())"
+        },
+        tests: [
+          { call: "solve('Listen', 'Silent')", expected: "True" },
+          { call: "solve('Hello', 'World')", expected: "False" }
+        ]
+      },
+
+      // --- TRACK 6: ADVANCED ARRAYS ---
+      {
+        id: "TOP-11",
+        category: "Advanced Arrays",
+        title: "Kadane's Algorithm (Max Contiguous Subarray Sum)",
+        diff: "★★ Medium",
+        desc: "Find the contiguous subarray within <code>arr</code> (containing at least one number) which has the largest sum and return that sum.",
+        examples: "solve([-2, 1, -3, 4, -1, 2, 1, -5, 4]) -> 6",
+        concept: "Maintain curr_max = max(x, curr_max + x) and global_max = max(global_max, curr_max).",
+        skeleton: "def solve(arr):\n    curr_max = global_max = arr[0]\n    for x in arr[1:]:\n        # Update curr_max and global_max\n        pass\n    return global_max",
+        solution: "def solve(arr):\n    curr_max = global_max = arr[0]\n    for x in arr[1:]:\n        curr_max = max(x, curr_max + x)\n        global_max = max(global_max, curr_max)\n    return global_max",
+        relearnRule: {
+          concept: "All-Negative Arrays in Kadane's Algorithm",
+          explanation: "Never initialize global_max = 0! If all numbers are negative (e.g. [-5, -2, -9]), initializing to 0 returns 0 instead of -2. Always initialize with arr[0].",
+          blueprint: "curr_max = global_max = arr[0]\nfor x in arr[1:]:\n    curr_max = max(x, curr_max + x)\n    global_max = max(global_max, curr_max)"
+        },
+        tests: [
+          { call: "solve([-2, 1, -3, 4, -1, 2, 1, -5, 4])", expected: "6" },
+          { call: "solve([-5, -2, -9])", expected: "-2" }
+        ]
+      },
+      {
+        id: "TOP-12",
+        category: "Advanced Arrays",
+        title: "Trapping Rain Water",
+        diff: "★★★ Hard",
+        desc: "Given <code>n</code> non-negative integers representing an elevation map where bar width is 1, compute how much water it can trap after raining.",
+        examples: "solve([0,1,0,2,1,0,1,3,2,1,2,1]) -> 6",
+        concept: "Two-pointer technique: track left_max and right_max from both ends in O(N) time and O(1) space.",
+        skeleton: "def solve(height):\n    l, r = 0, len(height) - 1\n    l_max = r_max = water = 0\n    while l < r:\n        # Advance smaller side and accumulate trapped water\n        pass\n    return water",
+        solution: "def solve(height):\n    if not height:\n        return 0\n    l, r = 0, len(height) - 1\n    l_max = r_max = water = 0\n    while l < r:\n        if height[l] < height[r]:\n            l_max = max(l_max, height[l])\n            water += l_max - height[l]\n            l += 1\n        else:\n            r_max = max(r_max, height[r])\n            water += r_max - height[r]\n            r -= 1\n    return water",
+        relearnRule: {
+          concept: "Why Advance the Lower Boundary First?",
+          explanation: "Water above index l is bounded by min(left_max, right_max). When height[l] < height[r], we know right_max >= height[r] > height[l], so l_max is guaranteed to be the limiting wall on the left side.",
+          blueprint: "if height[l] < height[r]:\n    l_max = max(l_max, height[l])\n    water += l_max - height[l]\n    l += 1"
+        },
+        tests: [
+          { call: "solve([0,1,0,2,1,0,1,3,2,1,2,1])", expected: "6" },
+          { call: "solve([4,2,0,3,2,5])", expected: "9" }
+        ]
+      },
+
+      // --- TRACK 7: MATRIX ---
+      {
+        id: "TOP-13",
+        category: "Matrix",
+        title: "90° Clockwise Matrix Rotation",
+        diff: "★★ Medium",
+        desc: "Rotate an <code>N x N</code> matrix 90 degrees clockwise in-place (and return it) using transpose + row reverse.",
+        examples: "solve([[1,2,3],[4,5,6],[7,8,9]]) -> [[7,4,1],[8,5,2],[9,6,3]]",
+        concept: "Transpose matrix[i][j] <-> matrix[j][i] for j > i, then reverse each row.",
+        skeleton: "def solve(matrix):\n    n = len(matrix)\n    # Step 1: Transpose\n    # Step 2: Reverse each row\n    return matrix",
+        solution: "def solve(matrix):\n    n = len(matrix)\n    for i in range(n):\n        for j in range(i + 1, n):\n            matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]\n    for row in matrix:\n        row.reverse()\n    return matrix",
+        relearnRule: {
+          concept: "Avoiding Double-Swap in Matrix Transpose",
+          explanation: "Start the inner loop at j = i + 1 (not 0). Swapping over all j swaps elements twice and leaves the matrix unchanged!",
+          blueprint: "for i in range(n):\n    for j in range(i + 1, n):\n        matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]"
+        },
+        tests: [
+          { call: "solve([[1,2,3],[4,5,6],[7,8,9]])", expected: "[[7, 4, 1], [8, 5, 2], [9, 6, 3]]" }
+        ]
+      },
+
+      // --- TRACK 8: PATTERN PRINTING ---
+      {
+        id: "PAT-01",
+        category: "Patterns",
+        title: "Pyramid Star Pattern",
+        diff: "★★ Medium",
+        desc: "Given integer <code>n</code>, return a list of strings representing a centered Pyramid Star Pattern of height <code>n</code> (row <code>i</code> from <code>1..n</code> has <code>n - i</code> spaces and <code>2*i - 1</code> stars).",
+        examples: "solve(3) -> ['  *', ' ***', '*****']",
+        concept: "Row i (1-indexed): leading spaces = n - i, stars = 2 * i - 1.",
+        skeleton: "def solve(n):\n    lines = []\n    for i in range(1, n + 1):\n        # Build spaces + stars\n        pass\n    return lines",
+        solution: "def solve(n):\n    return [' ' * (n - i) + '*' * (2 * i - 1) for i in range(1, n + 1)]",
+        relearnRule: {
+          concept: "Odd Star Count Formula (2*i - 1) & Alignment",
+          explanation: "Centered pyramids grow by 2 stars per row (1, 3, 5, 7...) so they maintain a single central axis. Leading spaces decrease by 1 each row.",
+          blueprint: "spaces = ' ' * (n - i)\nstars = '*' * (2 * i - 1)"
+        },
+        tests: [
+          { call: "solve(3)", expected: "['  *', ' ***', '*****']" },
+          { call: "solve(2)", expected: "[' *', '***']" }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PYODIDE RUNTIME
+    // =========================================================================
+    const DEFAULT_SCRIPT_URL = localStorage.getItem("openbox_py_script_url") || "";
+    let pyodideReady = false;
+    let pyodide = null;
+    let activeProblem = PROBLEMS[0];
+    let attemptCount = 1;
+    let authMode = "login";
+
+    let state = {
+      user: JSON.parse(localStorage.getItem("openbox_py_user") || "null"),
+      scriptUrl: DEFAULT_SCRIPT_URL,
+      solvedIds: JSON.parse(localStorage.getItem("openbox_py_solved") || "[]"),
+      mistakes: JSON.parse(localStorage.getItem("openbox_py_mistakes") || "[]"),
+      xp: Number(localStorage.getItem("openbox_py_xp") || "0")
+    };
+
+    async function initPyodide() {
+      const badge = document.getElementById("py-status");
+      try {
+        pyodide = await loadPyodide();
+        pyodideReady = true;
+        badge.className = "hidden sm:flex items-center gap-2 text-xs font-mono px-2.5 py-1 rounded bg-emerald-950/60 border border-emerald-700/50 text-emerald-400";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span>Python 3.11 Ready`;
+      } catch (err) {
+        badge.className = "hidden sm:flex items-center gap-2 text-xs font-mono px-2.5 py-1 rounded bg-rose-950/60 border border-rose-700/50 text-rose-400";
+        badge.innerHTML = `<i class="fa-solid fa-circle-xmark"></i>Runtime Error`;
+      }
+    }
+
+    // =========================================================================
+    // 3. UI RENDERING & PROBLEM SELECTION
+    // =========================================================================
+    function renderProblemList() {
+      const q = document.getElementById("search-input").value.toLowerCase();
+      const cat = document.getElementById("category-filter").value;
+      const listEl = document.getElementById("problem-list");
+
+      const filtered = PROBLEMS.filter(p => {
+        const matchCat = cat === "ALL" || p.category === cat;
+        const matchQuery = !q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      listEl.innerHTML = filtered.map(p => {
+        const isActive = activeProblem && activeProblem.id === p.id;
+        const isSolved = state.solvedIds.includes(p.id);
+        return `
+          <button onclick="selectProblem('${p.id}')" class="w-full text-left px-4 py-3 flex items-center justify-between gap-2 transition ${isActive ? 'bg-zinc-800/90 border-l-2 border-lime' : 'hover:bg-zinc-900/70'}">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 text-[10px] font-mono text-zinc-400">
+                <span>${p.id}</span>
+                <span>•</span>
+                <span class="text-electric">${p.category}</span>
+              </div>
+              <div class="text-xs font-semibold text-zinc-100 truncate mt-0.5">${p.title}</div>
+            </div>
+            <div class="shrink-0">
+              ${isSolved
+                ? `<span class="text-emerald-400 text-xs"><i class="fa-solid fa-circle-check"></i></span>`
+                : `<span class="text-[10px] font-mono text-zinc-500">${p.diff}</span>`}
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectProblem(id) {
+      const prob = PROBLEMS.find(p => p.id === id);
+      if (!prob) return;
+      activeProblem = prob;
+      attemptCount = 1;
+
+      document.getElementById("prob-badge").textContent = prob.category;
+      document.getElementById("prob-title").textContent = prob.title;
+      document.getElementById("prob-diff").textContent = prob.diff;
+      document.getElementById("prob-desc").innerHTML = prob.desc;
+      document.getElementById("prob-examples").innerHTML = `<div>${prob.examples.replaceAll("->", "<span class='text-lime font-bold'>→</span>")}</div>`;
+      document.getElementById("prob-concept").textContent = prob.concept;
+      document.getElementById("prob-solution-box").textContent = prob.solution;
+      document.getElementById("prob-solution-box").classList.add("hidden");
+      document.getElementById("relearn-card").classList.add("hidden");
+      document.getElementById("attempt-counter").textContent = `Attempt #${attemptCount}`;
+      document.getElementById("code-editor").value = prob.skeleton;
+
+      renderProblemList();
+    }
+
+    function resetEditor() {
+      if (!activeProblem) return;
+      document.getElementById("code-editor").value = activeProblem.skeleton;
+      document.getElementById("relearn-card").classList.add("hidden");
+    }
+
+    function applyHintCode() {
+      if (!activeProblem) return;
+      document.getElementById("code-editor").value = activeProblem.skeleton;
+      logConsole("Loaded guided code skeleton. Fix the concept highlighted in the Relearn Card and click Verify & Sync.", "text-electric");
+    }
+
+    function toggleSolution() {
+      document.getElementById("prob-solution-box").classList.toggle("hidden");
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.className = "nav-btn px-3 py-1.5 rounded hover:text-white transition text-zinc-400";
+      });
+      const activeBtn = document.getElementById("nav-" + tab);
+      if (activeBtn) {
+        activeBtn.className = "nav-btn px-3 py-1.5 rounded bg-zinc-800 text-lime font-semibold";
+      }
+
+      const selectEl = document.getElementById("category-filter");
+      if (tab === "bootcamp") {
+        selectEl.value = "Basics";
+        renderProblemList();
+        selectProblem("PY-001");
+      } else if (tab === "top100") {
+        selectEl.value = "ALL";
+        renderProblemList();
+      } else if (tab === "patterns") {
+        selectEl.value = "Patterns";
+        renderProblemList();
+        selectProblem("PAT-01");
+      } else if (tab === "relearn") {
+        if (state.mistakes.length === 0) {
+          logConsole("No mistakes logged yet! Try running or submitting code with a bug to experience the Trial-and-Error Relearn Engine.", "text-zinc-400");
+        } else {
+          const latest = state.mistakes[state.mistakes.length - 1];
+          const prob = PROBLEMS.find(p => p.id === latest.problemId) || activeProblem;
+          selectProblem(prob.id);
+          triggerRelearnCard(latest.errorType, latest.concept, prob.relearnRule?.explanation || prob.concept, prob.relearnRule?.blueprint || prob.solution);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. PYTHON EXECUTION, TRIAL-AND-ERROR RELEARN & SHEET SYNC
+    // =========================================================================
+    function logConsole(msg, colorClass = "text-zinc-200") {
+      const box = document.getElementById("console-output");
+      const line = document.createElement("div");
+      line.className = colorClass;
+      line.innerHTML = msg;
+      box.appendChild(line);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function runCode(verifyTests = true) {
+      if (!pyodideReady) {
+        logConsole("Python runtime is still initializing. Please wait 2 seconds...", "text-amber-400");
+        return;
+      }
+
+      const code = document.getElementById("code-editor").value;
+      document.getElementById("attempt-counter").textContent = `Attempt #${attemptCount}`;
+
+      pyodide.runPython(`
+import sys, io
+_stdout_buf = io.StringIO()
+sys.stdout = _stdout_buf
+`);
+
+      try {
+        await pyodide.runPythonAsync(code);
+        const printedOutput = pyodide.runPython("_stdout_buf.getvalue()");
+        pyodide.runPython("sys.stdout = sys.__stdout__");
+
+        if (printedOutput && printedOutput.trim()) {
+          logConsole(`[stdout] ${escapeHtml(printedOutput.trim())}`, "text-zinc-300");
+        }
+
+        if (!verifyTests) {
+          logConsole("✓ Scratchpad executed with zero runtime exceptions.", "text-emerald-400");
+          return;
+        }
+
+        let allPassed = true;
+        let failureDetail = "";
+
+        for (let i = 0; i < activeProblem.tests.length; i++) {
+          const t = activeProblem.tests[i];
+          const actualVal = String(pyodide.runPython(`repr(${t.call})`));
+          if (actualVal !== t.expected) {
+            allPassed = false;
+            failureDetail = `Test ${i + 1} failed on <code>${escapeHtml(t.call)}</code>: got <span class="text-rose-400">${escapeHtml(actualVal)}</span>, expected <span class="text-emerald-400">${escapeHtml(t.expected)}</span>.`;
+            break;
+          }
+        }
+
+        if (allPassed) {
+          document.getElementById("relearn-card").classList.add("hidden");
+          logConsole(`✓ ALL ${activeProblem.tests.length} TEST CASES PASSED! (+25 XP)`, "text-lime font-bold");
+
+          if (!state.solvedIds.includes(activeProblem.id)) {
+            state.solvedIds.push(activeProblem.id);
+            state.xp += 25;
+            saveLocalState();
+            updateStatsUI();
+            renderProblemList();
+          }
+
+          await syncToSheet("sync_progress", {
+            email: state.user ? state.user.email : "guest@openbox.in",
+            problemId: activeProblem.id,
+            problemTitle: activeProblem.title,
+            category: activeProblem.category,
+            status: "Solved",
+            attempts: attemptCount,
+            xpEarned: 25,
+            code: code
+          });
+        } else {
+          logConsole(`✗ ${failureDetail}`, "text-rose-400");
+          const rule = activeProblem.relearnRule || {
+            concept: activeProblem.concept,
+            explanation: "Check edge cases, loop bounds, and return values.",
+            blueprint: activeProblem.solution
+          };
+          triggerRelearnCard("LogicError", rule.concept, `${failureDetail.replace(/<[^>]*>/g, "")} — ${rule.explanation}`, rule.blueprint);
+          recordMistake("LogicError", rule.concept, code);
+        }
+      } catch (err) {
+        try { pyodide.runPython("sys.stdout = sys.__stdout__"); } catch (_) {}
+        const rawErr = String(err);
+        const errorType = classifyPythonError(rawErr);
+        logConsole(`✗ ${errorType}: ${escapeHtml(rawErr.split("\n").slice(-2).join(" "))}`, "text-rose-400");
+
+        const diagnosis = diagnoseError(errorType, rawErr, activeProblem);
+        triggerRelearnCard(errorType, diagnosis.concept, diagnosis.explanation, diagnosis.blueprint);
+        recordMistake(errorType, diagnosis.concept, code);
+      } finally {
+        attemptCount += 1;
+      }
+    }
+
+    function classifyPythonError(errText) {
+      if (errText.includes("IndentationError")) return "IndentationError";
+      if (errText.includes("SyntaxError")) return "SyntaxError";
+      if (errText.includes("NameError")) return "NameError";
+      if (errText.includes("TypeError")) return "TypeError";
+      if (errText.includes("IndexError")) return "IndexError";
+      if (errText.includes("ZeroDivisionError")) return "ZeroDivisionError";
+      return "RuntimeError";
+    }
+
+    function diagnoseError(errType, rawErr, prob) {
+      if (errType === "IndentationError") {
+        return {
+          concept: "Python Block Indentation (4 Spaces)",
+          explanation: "Python relies on consistent indentation after ':', 'if', 'for', 'while', and 'def'. Make sure every line inside a block has matching leading spaces (avoid mixing tabs and spaces).",
+          blueprint: "def solve(x):\n    if x > 0:\n        return True   # 8 spaces inside if\n    return False      # 4 spaces inside def"
+        };
+      }
+      if (errType === "SyntaxError") {
+        return {
+          concept: "Python Syntax Rules (Colons, Parentheses & Assignment vs Equality)",
+          explanation: "Check for a missing colon (:) at the end of def/if/for/while headers, unclosed parentheses/brackets, or accidental '=' where '==' was intended.",
+          blueprint: "if count == 0:    # Note ':' at end and '==' for equality\n    return []"
+        };
+      }
+      if (errType === "NameError") {
+        return {
+          concept: "Variable Scope & Definition Order",
+          explanation: "You referenced a variable or function before assigning/defining it, or misspelled its name. Ensure variables are initialized before loops.",
+          blueprint: "total = 0          # Define before use\nfor item in items:\n    total += item"
+        };
+      }
+      if (errType === "TypeError") {
+        return {
+          concept: "Data Type Compatibility (int vs str vs list)",
+          explanation: "An operation was attempted on incompatible types—such as adding an int to a str or calling len() on an integer. Use int(), str(), or list() to convert explicitly.",
+          blueprint: "num_str = str(123)   # '123'\ndigit = int('7')     # 7"
+        };
+      }
+      return {
+        concept: prob.relearnRule?.concept || prob.concept,
+        explanation: prob.relearnRule?.explanation || "Review the runtime traceback and verify index bounds and input types.",
+        blueprint: prob.relearnRule?.blueprint || prob.solution
+      };
+    }
+
+    function triggerRelearnCard(errorType, concept, explanation, blueprint) {
+      const card = document.getElementById("relearn-card");
+      card.classList.remove("hidden");
+      document.getElementById("relearn-error-title").textContent = `${errorType} → Relearn: ${concept}`;
+      document.getElementById("relearn-explanation").textContent = explanation;
+      document.getElementById("relearn-blueprint").textContent = blueprint;
+    }
+
+    async function recordMistake(errorType, concept, code) {
+      state.mistakes.push({
+        problemId: activeProblem.id,
+        errorType,
+        concept,
+        timestamp: new Date().toISOString()
+      });
+      saveLocalState();
+      updateStatsUI();
+
+      await syncToSheet("log_mistake", {
+        email: state.user ? state.user.email : "guest@openbox.in",
+        problemId: activeProblem.id,
+        errorType,
+        conceptToRelearn: concept,
+        code
+      });
+    }
+
+    // =========================================================================
+    // 5. GOOGLE APPS SCRIPT SYNC & AUTHENTICATION
+    // =========================================================================
+    async function syncToSheet(action, data) {
+      if (!state.scriptUrl) return;
+      try {
+        const res = await fetch(state.scriptUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action, ...data })
+        });
+        return await res.json();
+      } catch (e) {
+        console.warn("Sheet sync deferred:", e);
+        return null;
+      }
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isReg = mode === "register";
+      document.getElementById("tab-login").className = `flex-1 py-1.5 rounded ${!isReg ? "bg-lime text-black" : "text-zinc-400"}`;
+      document.getElementById("tab-register").className = `flex-1 py-1.5 rounded ${isReg ? "bg-lime text-black" : "text-zinc-400"}`;
+      document.getElementById("name-field").classList.toggle("hidden", !isReg);
+      document.getElementById("auth-submit-btn").textContent = isReg ? "Create Account & Sync" : "Login & Sync Progress";
+    }
+
+    async function submitAuth(e) {
+      e.preventDefault();
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-pass").value.trim();
+      const name = document.getElementById("auth-name").value.trim();
+      const msgEl = document.getElementById("auth-msg");
+      msgEl.classList.add("hidden");
+
+      if (!state.scriptUrl) {
+        state.user = { email, name: name || email.split("@")[0] };
+        saveLocalState();
+        updateStatsUI();
+        closeModal("auth-modal");
+        logConsole(`Signed in locally as ${state.user.name}. Add your Apps Script URL in 'Sheet Sync' to push to Google Sheets.`, "text-electric");
+        return;
+      }
+
+      const result = await syncToSheet(authMode, { email, password, name });
+      if (result && result.success && result.user) {
+        state.user = result.user;
+        state.solvedIds = result.user.solvedIds || state.solvedIds;
+        state.xp = result.user.xp || state.xp;
+        saveLocalState();
+        updateStatsUI();
+        renderProblemList();
+        closeModal("auth-modal");
+        logConsole(`✓ Synced account ${result.user.name} (${result.user.email}) with Google Sheets.`, "text-emerald-400");
+      } else {
+        msgEl.textContent = (result && result.message) || "Unable to reach Apps Script. Verify deployment access is set to 'Anyone'.";
+        msgEl.classList.remove("hidden");
+      }
+    }
+
+    function saveScriptUrl() {
+      const val = document.getElementById("script-url-input").value.trim();
+      state.scriptUrl = val;
+      localStorage.setItem("openbox_py_script_url", val);
+      updateStatsUI();
+      closeModal("sync-modal");
+      logConsole(val ? "✓ Google Apps Script endpoint saved." : "Cleared Apps Script endpoint.", "text-lime");
+    }
+
+    function saveLocalState() {
+      localStorage.setItem("openbox_py_user", JSON.stringify(state.user));
+      localStorage.setItem("openbox_py_solved", JSON.stringify(state.solvedIds));
+      localStorage.setItem("openbox_py_mistakes", JSON.stringify(state.mistakes));
+      localStorage.setItem("openbox_py_xp", String(state.xp));
+    }
+
+    function updateStatsUI() {
+      document.getElementById("user-xp").textContent = state.xp;
+      document.getElementById("user-solved").textContent = state.solvedIds.length;
+      document.getElementById("mistake-badge").textContent = state.mistakes.length;
+      document.getElementById("auth-btn-text").textContent = state.user ? state.user.name.split(" ")[0] : "Login / Sync";
+      document.getElementById("sync-status-label").textContent = state.scriptUrl ? "Sheet Connected" : "Sheet Sync";
+      document.getElementById("script-url-input").value = state.scriptUrl || "";
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    // Boot App
+    updateStatsUI();
+    renderProblemList();
+    selectProblem(PROBLEMS[0].id);
+    initPyodide();
+  </script>
+</body>
+</html>
