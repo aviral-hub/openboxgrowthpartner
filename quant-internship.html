@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuantPulse Virtual Internship — Openbox Growth Partner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="shared.js"></script>
+  <style>
+    :root {
+      --bg-obsidian: #090d16;
+      --card-slate: #111827;
+      --border-slate: #1f2937;
+      --neon-lime: #C5FF00;
+      --electric-cyan: #38bdf8;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-obsidian);
+      color: #f8fafc;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    .lime-btn {
+      background-color: #C5FF00;
+      color: #090d16;
+      font-weight: 800;
+      transition: all 0.2s ease;
+    }
+    .lime-btn:hover {
+      background-color: #d4ff33;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(197, 255, 0, 0.25);
+    }
+    .lime-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-20 antialiased selection:bg-[#C5FF00] selection:text-[#090d16]">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-[#090d16]/90 backdrop-blur-xl border-b border-[#1f2937]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-[#C5FF00] text-[#090d16] font-extrabold flex items-center justify-center text-sm tracking-tight">
+            OB
+          </div>
+          <div>
+            <span class="font-extrabold text-sm tracking-tight text-white block leading-none">OPENBOX</span>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[#38bdf8]">Growth Partner</span>
+          </div>
+        </a>
+        <nav class="hidden md:flex items-center gap-5 pl-4 border-l border-[#1f2937] text-xs font-semibold text-slate-400">
+          <a href="index.html" class="hover:text-white transition">Home</a>
+          <a href="course.html" class="hover:text-white transition">All Courses &amp; Sprints</a>
+          <span class="text-[#C5FF00] font-bold">QuantPulse Internship</span>
+        </nav>
+      </div>
+
+      <!-- Student Profile Badge & Logout -->
+      <div class="flex items-center gap-3">
+        <div id="nav-student-pill" class="hidden sm:flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-[#111827] border border-[#1f2937] text-xs">
+          <span class="w-2 h-2 rounded-full bg-[#C5FF00] animate-pulse"></span>
+          <span id="nav-student-name" class="font-bold text-white">Builder</span>
+          <span class="text-slate-600">|</span>
+          <span id="nav-xp-badge" class="font-mono-code font-bold text-[#38bdf8]">0/6 Sprints</span>
+        </div>
+
+        <button id="nav-login-btn" onclick="openInlineAuth()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#111827] border border-[#1f2937] hover:border-[#C5FF00] text-white cursor-pointer transition">
+          Sign In
+        </button>
+
+        <button id="nav-logout-btn" onclick="logoutUser()" class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-[#111827] border border-[#1f2937] hover:border-rose-500/50 text-slate-400 hover:text-rose-400 cursor-pointer transition" title="Logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- AUTHENTICATION GATE BANNER (Shown when no active session in localStorage) -->
+  <div id="auth-gate-banner" class="hidden bg-amber-500/10 border-b border-amber-500/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2 text-amber-300 font-medium">
+        <i class="fa-solid fa-lock"></i>
+        <span>Sign in with your Openbox account to sync sprint submissions, GitHub verifications, and unlock your Capstone Certificate.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="openInlineAuth()" class="px-3.5 py-1.5 rounded-lg lime-btn text-xs cursor-pointer">
+          Sign in with Openbox Account
+        </button>
+        <a href="login.html?redirect=quant-internship.html" class="px-3 py-1.5 rounded-lg bg-[#111827] border border-[#1f2937] text-slate-300 hover:text-white font-semibold">
+          Full Login Page →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN PORTAL CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-8">
+
+    <!-- HERO INTERNSHIP HEADER -->
+    <section class="rounded-2xl bg-[#111827] border border-[#1f2937] p-6 sm:p-8 mb-8 relative overflow-hidden">
+      <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-[#C5FF00]/5 blur-3xl pointer-events-none"></div>
+      <div class="absolute right-10 bottom-0 w-64 h-64 rounded-full bg-[#38bdf8]/5 blur-3xl pointer-events-none"></div>
+
+      <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-8 relative z-10">
+        <div class="max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-md text-[10px] font-mono-code font-bold uppercase tracking-wider bg-[#C5FF00]/15 text-[#C5FF00] border border-[#C5FF00]/30">
+              FLAGSHIP GITHUB TRACK • INTERN-QUANT-01
+            </span>
+            <span class="px-2.5 py-1 rounded-md text-[10px] font-mono-code font-semibold bg-[#090d16] text-[#38bdf8] border border-[#1f2937]">
+              3–4 Weeks • 6 Sequential Sprints
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-3 leading-tight">
+            Virtual Internship: Quantitative Intraday AI &amp; Self-Learning Trading Terminal
+          </h1>
+          <p class="text-sm text-slate-400 leading-relaxed mb-5">
+            Turn passive finance or coding knowledge into production proof-of-work. Architect and deploy a live, self-learning intraday analytics terminal to GitHub—complete with real-time WebSocket ingestion, Triple-Barrier online logistic regression, and an automated Google Sheets weight-auditing backend.
+          </p>
+
+          <!-- Target Stack Tags -->
+          <div class="flex flex-wrap items-center gap-2 mb-6">
+            <span class="px-3 py-1 rounded-lg text-xs font-mono-code font-semibold bg-[#090d16] border border-[#1f2937] text-slate-300">JavaScript (ES6+)</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-mono-code font-semibold bg-[#090d16] border border-[#1f2937] text-[#38bdf8]">WebSockets</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-mono-code font-semibold bg-[#090d16] border border-[#1f2937] text-emerald-400">Google Apps Script</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-mono-code font-semibold bg-[#090d16] border border-[#1f2937] text-[#C5FF00]">Online ML</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-mono-code font-semibold bg-[#090d16] border border-[#1f2937] text-slate-300">GitHub REST API</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="document.getElementById('starter-modal').classList.remove('hidden')" class="px-4 py-2.5 rounded-xl bg-[#090d16] hover:bg-slate-900 border border-[#1f2937] hover:border-[#38bdf8] text-xs font-bold text-white flex items-center gap-2 cursor-pointer transition">
+              <i class="fa-solid fa-folder-tree text-[#38bdf8]"></i> Download Starter Architecture
+            </button>
+            <button onclick="document.getElementById('rubric-modal').classList.remove('hidden')" class="px-4 py-2.5 rounded-xl bg-[#090d16] hover:bg-slate-900 border border-[#1f2937] hover:border-[#C5FF00] text-xs font-bold text-slate-300 flex items-center gap-2 cursor-pointer transition">
+              <i class="fa-solid fa-scale-balanced text-[#C5FF00]"></i> 100-Pt Grading Rubric
+            </button>
+            <button onclick="syncStateFromSheet()" id="sync-btn" class="px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-[#1f2937] text-xs font-mono-code text-slate-400 hover:text-white cursor-pointer transition" title="Refresh status from Google Sheet">
+              <i class="fa-solid fa-rotate"></i> Sync Sheet
+            </button>
+          </div>
+        </div>
+
+        <!-- Overall Progress & Certificate Card -->
+        <div class="shrink-0 lg:w-80 p-5 rounded-2xl bg-[#090d16] border border-[#1f2937]">
+          <div class="flex items-center justify-between text-xs font-mono-code font-bold mb-2">
+            <span class="text-slate-400 uppercase">Sprint Progress</span>
+            <span id="hero-progress-text" class="text-[#C5FF00]">0/6 Sprints Verified</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[#111827] border border-[#1f2937] overflow-hidden mb-4">
+            <div id="hero-progress-bar" class="h-full bg-[#C5FF00] transition-all duration-500" style="width: 0%"></div>
+          </div>
+
+          <div class="space-y-1.5 text-[11px] font-mono-code text-slate-400 mb-4" id="hero-sprint-dots"></div>
+
+          <button
+            id="unlock-cert-btn"
+            onclick="openCapstoneCertificate()"
+            disabled
+            class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold bg-[#111827] border border-[#1f2937] text-slate-500 cursor-not-allowed transition"
+          >
+            <i class="fa-solid fa-lock mr-1.5"></i> Complete 6/6 Sprints for Certificate
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPSTONE CERTIFICATE & LINKEDIN SHOWCASE BANNER (Revealed when 6/6 APPROVED) -->
+    <section id="capstone-showcase-banner" class="hidden mb-8 rounded-2xl bg-gradient-to-r from-[#111827] via-[#0f172a] to-[#111827] border-2 border-[#C5FF00]/60 p-6 sm:p-8 shadow-2xl">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-md text-[10px] font-mono-code font-bold uppercase tracking-widest bg-[#C5FF00] text-[#090d16] mb-2">
+            ✓ CAPSTONE AUDIT PASSED • CREDENTIAL ISSUED
+          </span>
+          <h2 class="text-2xl font-extrabold text-white mb-1">Verified Quantitative Intraday AI Internship Certificate</h2>
+          <p class="text-xs text-slate-400">
+            All 6 sprints have been verified in the Openbox ledger. Download your certificate PNG or copy your LinkedIn showcase post with your live GitHub deliverable link.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button onclick="openCapstoneCertificate()" class="px-5 py-3 rounded-xl lime-btn text-xs cursor-pointer flex items-center gap-2">
+            <i class="fa-solid fa-award"></i> View &amp; Download Certificate
+          </button>
+          <button id="copy-li-post-btn" onclick="copyLinkedInShowcasePost()" class="px-4 py-3 rounded-xl bg-[#090d16] border border-[#38bdf8]/40 hover:border-[#38bdf8] text-[#38bdf8] text-xs font-bold cursor-pointer transition flex items-center gap-2">
+            <i class="fa-brands fa-linkedin"></i> Copy LinkedIn Project &amp; Certificate Post
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPLIT WORKSPACE: LEFT SPRINT SELECTOR + RIGHT ACTIVE SPRINT WORKBENCH -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left 4 Cols: 6 Sequential Sprint Modules -->
+      <div class="lg:col-span-4 space-y-3">
+        <div class="flex items-center justify-between px-1 mb-1">
+          <h2 class="text-xs font-mono-code font-bold uppercase tracking-wider text-slate-400">6 Sequential Sprints</h2>
+          <span class="text-[11px] font-mono-code text-[#38bdf8]">75+ Pts Required</span>
+        </div>
+        <div id="sprint-nav-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Right 8 Cols: Active Sprint Details, Sandbox Validator & Submission Form -->
+      <div class="lg:col-span-8 space-y-6">
+        <div class="rounded-2xl bg-[#111827] border border-[#1f2937] p-6 sm:p-7">
+          <!-- Sprint Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#1f2937]">
+            <div>
+              <span id="active-sprint-tag" class="text-xs font-mono-code font-bold text-[#38bdf8] uppercase">SPRINT 1 OF 6</span>
+              <h2 id="active-sprint-title" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Multi-Asset Ingestion &amp; Quota Gating</h2>
+            </div>
+            <span id="active-sprint-status-badge" class="px-3 py-1 rounded-lg text-xs font-mono-code font-bold bg-slate-800 text-slate-300 border border-[#1f2937]">
+              NOT SUBMITTED
+            </span>
+          </div>
+
+          <!-- Objective & Artifact -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div class="p-4 rounded-xl bg-[#090d16] border border-[#1f2937]">
+              <div class="text-[10px] font-mono-code font-bold uppercase tracking-wider text-[#38bdf8] mb-1.5">Sprint Objective</div>
+              <p id="active-sprint-objective" class="text-xs text-slate-300 leading-relaxed"></p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#090d16] border border-[#1f2937]">
+              <div class="text-[10px] font-mono-code font-bold uppercase tracking-wider text-[#C5FF00] mb-1.5">Verification Artifact</div>
+              <p id="active-sprint-artifact" class="text-xs text-slate-300 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Step-by-Step Build Instructions -->
+          <div class="mb-6">
+            <h3 class="text-xs font-mono-code font-bold uppercase tracking-wider text-white mb-3">Step-by-Step Build Instructions</h3>
+            <ol id="active-sprint-steps" class="space-y-2 text-xs text-slate-300 list-decimal list-inside bg-[#090d16] p-4 rounded-xl border border-[#1f2937]"></ol>
+          </div>
+
+          <!-- Copyable Starter Boilerplate / Formula Hint -->
+          <div class="mb-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono-code font-bold uppercase tracking-wider text-slate-400">Starter Boilerplate &amp; Formula Hint</span>
+              <button id="copy-code-btn" onclick="copyStarterCode()" class="px-3 py-1 rounded-lg bg-[#090d16] border border-[#1f2937] hover:border-[#C5FF00] text-[11px] font-mono-code text-[#C5FF00] cursor-pointer transition">
+                <i class="fa-regular fa-copy mr-1"></i> Copy Snippet
+              </button>
+            </div>
+            <pre id="active-sprint-code" class="p-4 rounded-xl bg-[#090d16] border border-[#1f2937] text-[11px] font-mono-code text-sky-300 overflow-x-auto leading-relaxed"></pre>
+          </div>
+
+          <!-- Mandatory Acceptance Criteria -->
+          <div class="mb-7">
+            <h3 class="text-xs font-mono-code font-bold uppercase tracking-wider text-white mb-2.5">Mandatory Acceptance Criteria</h3>
+            <ul id="active-sprint-criteria" class="space-y-1.5 text-xs text-slate-300"></ul>
+          </div>
+
+          <!-- LIVE SANDBOX VALIDATOR + SPRINT SUBMISSION FORM -->
+          <form onsubmit="handleSprintSubmission(event)" class="pt-6 border-t border-[#1f2937] space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-white">Submit Sprint Deliverable</h3>
+              <span id="auto-score-pill" class="text-xs font-mono-code font-bold text-[#38bdf8]">Auto-Check Score: 0/100</span>
+            </div>
+
+            <!-- GitHub Repo URL + Live GitHub REST API Check -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Public GitHub Repository URL <span class="text-rose-400">*</span></label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  id="sub-github-url"
+                  type="url"
+                  required
+                  placeholder="https://github.com/username/quantpulse-terminal"
+                  class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-[#1f2937] focus:border-[#C5FF00] focus:outline-none text-xs font-mono-code text-white"
+                />
+                <button
+                  type="button"
+                  id="verify-repo-btn"
+                  onclick="verifyGitHubRepo()"
+                  class="px-4 py-2.5 rounded-xl bg-[#090d16] border border-[#38bdf8]/40 hover:border-[#38bdf8] text-[#38bdf8] text-xs font-mono-code font-bold cursor-pointer transition shrink-0"
+                >
+                  <i class="fa-brands fa-github mr-1.5"></i>Verify GitHub Repo
+                </button>
+              </div>
+              <!-- GitHub API Verification Readout -->
+              <div id="github-verify-box" class="hidden mt-2.5 p-3 rounded-xl bg-[#090d16] border border-[#1f2937] text-xs font-mono-code"></div>
+            </div>
+
+            <!-- Live Demo URL & Google Apps Script Web App URL + Ping Endpoint -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Live Deployed Demo URL (Vercel / GitHub Pages)</label>
+                <input
+                  id="sub-demo-url"
+                  type="url"
+                  placeholder="https://username.github.io/quantpulse/"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-[#1f2937] focus:border-[#38bdf8] focus:outline-none text-xs font-mono-code text-white"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Google Apps Script Web App URL</label>
+                <div class="flex gap-2">
+                  <input
+                    id="sub-gas-url"
+                    type="url"
+                    placeholder="https://script.google.com/macros/s/.../exec"
+                    class="flex-1 px-3 py-2.5 rounded-xl bg-[#090d16] border border-[#1f2937] focus:border-[#38bdf8] focus:outline-none text-xs font-mono-code text-white"
+                  />
+                  <button
+                    type="button"
+                    id="ping-gas-btn"
+                    onclick="pingAppsScriptEndpoint()"
+                    class="px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-emerald-500/40 hover:border-emerald-400 text-emerald-400 text-xs font-mono-code font-bold cursor-pointer transition shrink-0"
+                  >
+                    Ping Endpoint
+                  </button>
+                </div>
+                <div id="gas-ping-box" class="hidden mt-2 p-2.5 rounded-xl bg-[#090d16] border border-[#1f2937] text-[11px] font-mono-code"></div>
+              </div>
+            </div>
+
+            <!-- Architecture Notes -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Technical Notes / Paper Ledger Metrics</label>
+              <textarea
+                id="sub-notes"
+                rows="3"
+                placeholder="Summarize your implementation, rolling accuracy, or paper P&L results..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-[#1f2937] focus:border-[#C5FF00] focus:outline-none text-xs text-white"
+              ></textarea>
+            </div>
+
+            <!-- Mentor Remark Display (If reviewed) -->
+            <div id="mentor-remark-panel" class="hidden p-3.5 rounded-xl bg-[#38bdf8]/10 border border-[#38bdf8]/30 text-xs text-sky-200"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <button type="submit" id="submit-sprint-btn" class="px-6 py-3 rounded-xl lime-btn text-xs cursor-pointer flex items-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i> Submit Sprint Deliverable
+              </button>
+              <span id="submit-feedback-msg" class="text-xs font-mono-code font-semibold"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- STARTER ARCHITECTURE MODAL -->
+  <div id="starter-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#111827] border border-[#1f2937] max-w-2xl w-full rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#1f2937]">
+        <h3 class="text-base font-extrabold text-white">QuantPulse Reference Repository Structure</h3>
+        <button onclick="document.getElementById('starter-modal').classList.add('hidden')" class="w-8 h-8 rounded-lg bg-[#090d16] text-slate-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <pre class="p-4 rounded-xl bg-[#090d16] border border-[#1f2937] text-xs font-mono-code text-[#C5FF00] overflow-x-auto leading-relaxed mb-4">quantpulse-terminal/
+├── index.html              # Dual-mode UI (Easy Buy/Sell + Quant Pro Canvas)
+├── README.md               # Architecture, setup guide & paper-ledger metrics
+├── src/
+│   ├── ingestion.js        # Binance WebSocket + Apps Script session-gated poller
+│   ├── features.js         # VWAP ±2σ, RVOL, ATR momentum, CVD, Hurst Exponent
+│   ├── model.js            # Online Logistic Regression + Triple-Barrier Labeling
+│   └── ledger.js           # Paper portfolio with brokerage/slippage & circuit breaker
+└── apps-script/
+    └── Code.gs             # UrlFetchApp proxy, LockService weights & 07:30 AM digest</pre>
+      <p class="text-xs text-slate-400">Keep zero API keys hardcoded in frontend files; route restricted market API calls through your Google Apps Script proxy.</p>
+    </div>
+  </div>
+
+  <!-- GRADING RUBRIC MODAL -->
+  <div id="rubric-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#111827] border border-[#1f2937] max-w-xl w-full rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#1f2937]">
+        <h3 class="text-base font-extrabold text-white">Capstone Grading Rubric (100 Points • 75+ to Unlock)</h3>
+        <button onclick="document.getElementById('rubric-modal').classList.add('hidden')" class="w-8 h-8 rounded-lg bg-[#090d16] text-slate-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <ul class="space-y-3 text-xs text-slate-300">
+        <li class="p-3 rounded-xl bg-[#090d16] border border-[#1f2937]"><strong class="text-[#C5FF00]">1. Architecture &amp; Code Hygiene (25 pts):</strong> Clean folder structure (<code>/src</code>, <code>/apps-script</code>, <code>README.md</code>), zero exposed keys, 6+ incremental sprint commits.</li>
+        <li class="p-3 rounded-xl bg-[#090d16] border border-[#1f2937]"><strong class="text-[#38bdf8]">2. Live Data &amp; Quota Engineering (25 pts):</strong> Working market feed with exchange session gating and graceful fallback handling.</li>
+        <li class="p-3 rounded-xl bg-[#090d16] border border-[#1f2937]"><strong class="text-emerald-400">3. Self-Learning &amp; Risk Logic (30 pts):</strong> Google Sheets weight persistence, Triple-Barrier grading, and realistic brokerage/slippage deduction.</li>
+        <li class="p-3 rounded-xl bg-[#090d16] border border-[#1f2937]"><strong class="text-purple-400">4. Dual-Mode UX &amp; Documentation (20 pts):</strong> Responsive dark-mode UI usable by both non-technical traders and quants, plus clear setup docs.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- INLINE OPENBOX SHEET LOGIN MODAL -->
+  <div id="inline-auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#111827] border border-[#1f2937] max-w-md w-full rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#1f2937]">
+        <div>
+          <span class="text-[10px] font-mono-code font-bold uppercase text-[#C5FF00]">Openbox Account</span>
+          <h3 class="text-lg font-extrabold text-white">Sign In to Internship Portal</h3>
+        </div>
+        <button onclick="document.getElementById('inline-auth-modal').classList.add('hidden')" class="w-8 h-8 rounded-lg bg-[#090d16] text-slate-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="handleInlineLogin(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Registered Email</label>
+          <input id="auth-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-[#1f2937] text-xs text-white focus:border-[#C5FF00] focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Password</label>
+          <input id="auth-pass" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-[#1f2937] text-xs text-white focus:border-[#C5FF00] focus:outline-none" />
+        </div>
+        <button type="submit" id="inline-login-btn" class="w-full py-3 rounded-xl lime-btn text-xs cursor-pointer">
+          Sign In &amp; Load Sprints
+        </button>
+        <p id="inline-auth-msg" class="text-xs text-center font-semibold text-rose-400"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- VERIFIED CAPSTONE CERTIFICATE MODAL -->
+  <div id="capstone-cert-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#111827] border border-[#1f2937] max-w-4xl w-full rounded-2xl p-6 shadow-2xl my-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-[#1f2937]">
+        <div>
+          <span class="text-[10px] font-mono-code font-bold uppercase text-[#C5FF00]">Verified Openbox Credential</span>
+          <h3 class="text-lg font-extrabold text-white">Quantitative Intraday AI Internship Certificate</h3>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="downloadCapstonePng()" class="px-4 py-2 rounded-xl lime-btn text-xs cursor-pointer">
+            <i class="fa-solid fa-download mr-1"></i> Download PNG
+          </button>
+          <button onclick="copyLinkedInShowcasePost()" class="px-4 py-2 rounded-xl bg-[#090d16] border border-[#38bdf8] text-[#38bdf8] text-xs font-bold cursor-pointer">
+            <i class="fa-brands fa-linkedin mr-1"></i> Copy LinkedIn Post
+          </button>
+          <button onclick="document.getElementById('capstone-cert-modal').classList.add('hidden')" class="px-3 py-2 rounded-xl bg-[#090d16] text-slate-400 hover:text-white text-xs font-bold cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <div class="rounded-xl overflow-hidden border border-[#1f2937] mb-4">
+        <canvas id="capstone-canvas" width="1400" height="980" class="w-full h-auto block"></canvas>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-[#090d16] border border-[#1f2937]">
+        <div class="text-[10px] font-mono-code font-bold uppercase text-slate-400 mb-1">LinkedIn Project &amp; Certificate Post</div>
+        <p id="linkedin-post-preview" class="text-xs text-slate-300 leading-relaxed select-all"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COURSE_ID = "INTERN-QUANT-01";
+    const SPRINTS = [
+      {
+        id: "SPRINT-1",
+        num: 1,
+        title: "Multi-Asset Ingestion & Quota Gating",
+        objective: "Connect Binance WebSockets for 24/7 crypto ticks and build a Google Apps Script proxy (UrlFetchApp) to fetch NSE/US stocks and Forex without browser CORS errors, skipping closed market hours.",
+        artifact: "Working Code.gs proxy returning live JSON OHLCV candles for 5+ assets.",
+        steps: [
+          "Create /src/ingestion.js and open a wss://stream.binance.com:9443/ws stream for BTCUSDT & ETHUSDT.",
+          "Add a synthetic/REST fallback handler if WebSocket disconnects.",
+          "Build a doGet(e) endpoint in apps-script/Code.gs using UrlFetchApp to proxy Yahoo/NSE/Forex quotes.",
+          "Implement IST/EST exchange-hours gating so Apps Script skips polling when equities markets are closed."
+        ],
+        code: `// Session-Gated Market Proxy (apps-script/Code.gs)
+function isNseOpenIST() {
+  const now = new Date();
+  const ist = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+  const day = ist.getDay(); // 0=Sun, 6=Sat
+  const mins = ist.getHours() * 60 + ist.getMinutes();
+  return day >= 1 && day <= 5 && mins >= (9 * 60 + 15) && mins <= (15 * 60 + 30);
+}`,
+        criteria: [
+          "Live 1m/5m OHLCV candles streaming for 5+ assets across Crypto, Equities, and Forex.",
+          "Zero CORS errors in browser DevTools console.",
+          "Session gate prevents wasted UrlFetchApp calls outside exchange hours."
+        ]
+      },
+      {
+        id: "SPRINT-2",
+        num: 2,
+        title: "Quantitative Feature Engineering",
+        objective: "Implement intraday VWAP ±2σ bands, Relative Volume (RVOL), ATR-normalized momentum, Cumulative Volume Delta (CVD), and rolling Hurst Exponent regime detection in JavaScript.",
+        artifact: "Modular src/features.js + live console/UI readout matching reference values.",
+        steps: [
+          "Compute session-anchored VWAP and rolling ±2 standard deviation Bollinger/VWAP bands.",
+          "Calculate Relative Volume (RVOL = currentBarVol / rollingMeanVol) and 14-period ATR.",
+          "Derive tick-signed Cumulative Volume Delta (CVD) to detect institutional absorption.",
+          "Implement Rescaled Range (R/S) Hurst Exponent (H > 0.55 trending, H < 0.45 mean-reverting)."
+        ],
+        code: `// ATR-Normalized Momentum & Hurst Regime Classifier (src/features.js)
+export function classifyRegime(hurst) {
+  if (hurst > 0.55) return "TRENDING";
+  if (hurst < 0.45) return "MEAN_REVERTING";
+  return "RANDOM_WALK_NOISE";
+}`,
+        criteria: [
+          "Pure, zero-dependency math functions exported in /src/features.js.",
+          "Handles division-by-zero and warm-up window edges cleanly (no NaN propagation).",
+          "Live HUD displays VWAP bands, RVOL, CVD, and Hurst regime label."
+        ]
+      },
+      {
+        id: "SPRINT-3",
+        num: 3,
+        title: "Online ML & Triple-Barrier Grading",
+        objective: "Build an in-browser weighted logistic regression model that predicts next-bar direction and grades outcomes using Triple-Barrier Labeling instead of noisy single-candle color.",
+        artifact: "Modular src/model.js producing calibrated probability scores and WAIT gates.",
+        steps: [
+          "Normalize feature vector [vwapZ, rvolZ, atrMom, cvdSlope, hurst] via z-score clipping.",
+          "Compute calibrated probability p = 1 / (1 + Math.exp(-z)) with regime-split weight vectors.",
+          "Add a confidence dead-zone gate (e.g., 0.42 < p < 0.58 outputs WAIT instead of forcing trades).",
+          "Label closed setups using Triple-Barrier rules: upper profit barrier (+1.5 ATR), lower stop (-1.0 ATR), or vertical time expiry."
+        ],
+        code: `// Triple-Barrier Outcome Labeler (src/model.js)
+export function evaluateTripleBarrier(entry, bars, atr, side) {
+  const tp = side === "BUY" ? entry + 1.5 * atr : entry - 1.5 * atr;
+  const sl = side === "BUY" ? entry - 1.0 * atr : entry + 1.0 * atr;
+  for (const b of bars) {
+    if (side === "BUY" && b.high >= tp) return 1;
+    if (side === "BUY" && b.low <= sl) return 0;
+  }
+  return 0.5; // Vertical time barrier hit
+}`,
+        criteria: [
+          "Calibrated sigmoid probabilities strictly bounded in [0, 1].",
+          "Explicit WAIT signal emitted during low-conviction or random-walk regimes.",
+          "Triple-Barrier labeling implemented with upper, lower, and vertical time barriers."
+        ]
+      },
+      {
+        id: "SPRINT-4",
+        num: 4,
+        title: "Google Sheets Memory & Drift Protection",
+        objective: "Wire the app to a multi-tab Google Sheet (Predictions_Log, Model_Weights, Paper_Portfolio) using LockService, Champion-Challenger weight promotion, and a <48% rolling-accuracy circuit breaker.",
+        artifact: "Live Google Sheet showing auto-updated feature weights across bars.",
+        steps: [
+          "Create Predictions_Log, Model_Weights, and Paper_Portfolio tabs in your Google Sheet.",
+          "Wrap Apps Script weight updates in LockService.getScriptLock() to prevent race conditions.",
+          "Apply L2-regularized online gradient updates and promote Challenger weights only when out-of-sample accuracy beats Champion.",
+          "Trigger an automatic circuit breaker (halting live signals) if 30-bar rolling accuracy drops below 48%."
+        ],
+        code: `// L2-Regularized Online Weight Update with Script Lock
+const lock = LockService.getScriptLock();
+lock.waitLock(10000);
+try {
+  // w_new = w_old + lr * ((y - p) * x - lambda * w_old)
+} finally {
+  lock.releaseLock();
+}`,
+        criteria: [
+          "Concurrent POST requests safely serialized with LockService.",
+          "Model_Weights tab logs versioned Champion vs. Challenger weight vectors.",
+          "Circuit breaker visibly halts trade entries when rolling accuracy < 48%."
+        ]
+      },
+      {
+        id: "SPRINT-5",
+        num: 5,
+        title: "Dual-Mode UX & Morning Email Digest",
+        objective: "Build a plain-English Easy Buy/Sell view alongside a Quant Pro HTML5 Canvas chart, plus a 07:30 AM daily Apps Script trigger emailing yesterday's win rate and paper P&L.",
+        artifact: "Screenshot of automated morning self-assessment email + live dual-mode UI.",
+        steps: [
+          "Design an Easy Mode card (plain-English BUY / SELL / WAIT action, confidence meter, and stop/target levels).",
+          "Build a Quant Pro Mode view rendering real-time candlesticks, VWAP ±2σ bands, and feature weights on HTML5 Canvas.",
+          "Deduct realistic brokerage and slippage fees on every simulated paper trade.",
+          "Create a time-driven Apps Script trigger at 07:30 AM sending yesterday's win rate, drift alerts, and net P&L via MailApp."
+        ],
+        code: `// Install 07:30 AM Daily Digest Trigger
+function installMorningDigestTrigger() {
+  ScriptApp.newTrigger("sendMorningQuantDigest")
+    .timeBased()
+    .everyDays(1)
+    .atHour(7)
+    .nearMinute(30)
+    .create();
+}`,
+        criteria: [
+          "Instant toggle between Easy Mode and Quant Pro Canvas chart.",
+          "Paper ledger accounts for brokerage + slippage per round-trip.",
+          "Automated 07:30 AM email digest function verified in Apps Script."
+        ]
+      },
+      {
+        id: "SPRINT-6",
+        num: 6,
+        title: "GitHub Packaging & Capstone Audit",
+        objective: "Refactor into clean modules, write an architectural README.md with setup instructions and paper-ledger metrics, deploy live, and pass automated repo validation.",
+        artifact: "Public GitHub Repo URL + Live Hosted Demo URL.",
+        steps: [
+          "Organize code cleanly into /src, /apps-script, index.html, and README.md.",
+          "Audit all files to confirm zero exposed secret keys or credentials.",
+          "Write a comprehensive README.md documenting system architecture, math formulas, Apps Script deployment steps, and sample paper-ledger results.",
+          "Deploy to GitHub Pages or Vercel and verify both URLs in the Sandbox Validator below."
+        ],
+        code: `# Mandatory Capstone Checklist
+1. Public GitHub Repo with >= 6 incremental commits
+2. README.md present at repository root
+3. Live deployed URL (GitHub Pages / Vercel) responding 200 OK
+4. Active Google Apps Script /exec endpoint returning JSON`,
+        criteria: [
+          "GitHub Repo passes automated REST API check (Public + README.md present).",
+          "Live hosted URL renders without console errors.",
+          "All 6 sprints submitted and verified for 75+ rubric score."
+        ]
+      }
+    ];
+
+    let activeSprintIndex = 0;
+    let sprintState = {}; // { "SPRINT-1": { status: "APPROVED"|"PENDING_REVIEW", githubUrl, demoUrl, gasUrl, notes, remark, autoScore } }
+    let repoVerifiedData = null;
+    let gasPingOk = false;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initAuthDisplay();
+      renderSprintNav();
+      selectSprint(0);
+      if (currentUser && currentUser.email) {
+        syncStateFromSheet();
+      }
+    });
+
+    function initAuthDisplay() {
+      const pill = document.getElementById("nav-student-pill");
+      const loginBtn = document.getElementById("nav-login-btn");
+      const logoutBtn = document.getElementById("nav-logout-btn");
+      const gate = document.getElementById("auth-gate-banner");
+
+      if (currentUser && currentUser.email) {
+        pill.classList.remove("hidden");
+        document.getElementById("nav-student-name").textContent = currentUser.name || currentUser.email;
+        loginBtn.classList.add("hidden");
+        logoutBtn.classList.remove("hidden");
+        gate.classList.add("hidden");
+      } else {
+        pill.classList.add("hidden");
+        loginBtn.classList.remove("hidden");
+        logoutBtn.classList.add("hidden");
+        gate.classList.remove("hidden");
+      }
+    }
+
+    function openInlineAuth() {
+      document.getElementById("inline-auth-modal").classList.remove("hidden");
+    }
+
+    async function handleInlineLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById("inline-login-btn");
+      const msg = document.getElementById("inline-auth-msg");
+      btn.disabled = true;
+      btn.textContent = "Authenticating...";
+      msg.textContent = "";
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "login",
+            email: document.getElementById("auth-email").value.trim(),
+            password: document.getElementById("auth-pass").value.trim()
+          })
+        });
+        const data = await res.json();
+        if (data.status === "success") {
+          currentUser = data.user;
+          localStorage.setItem("openbox_user", JSON.stringify(data.user));
+          document.getElementById("inline-auth-modal").classList.add("hidden");
+          initAuthDisplay();
+          syncStateFromSheet();
+        } else {
+          msg.textContent = data.message || "Invalid credentials.";
+        }
+      } catch (err) {
+        msg.textContent = "Network error reaching Openbox backend.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sign In & Load Sprints";
+      }
+    }
+
+    async function syncStateFromSheet() {
+      if (!currentUser || !currentUser.email) return;
+      const syncBtn = document.getElementById("sync-btn");
+      syncBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Syncing...`;
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "get_internship_state",
+            email: currentUser.email,
+            courseId: COURSE_ID
+          })
+        });
+        const data = await res.json();
+        if (data.status === "success" && data.sprints) {
+          sprintState = data.sprints;
+          renderSprintNav();
+          selectSprint(activeSprintIndex);
+          updateOverallProgress();
+        }
+      } catch (err) {
+        console.error("Failed to sync internship state:", err);
+      } finally {
+        syncBtn.innerHTML = `<i class="fa-solid fa-rotate"></i> Sync Sheet`;
+      }
+    }
+
+    function updateOverallProgress() {
+      const approvedCount = SPRINTS.filter(s => (sprintState[s.id]?.status || "").toUpperCase() === "APPROVED").length;
+      const pct = Math.round((approvedCount / SPRINTS.length) * 100);
+
+      document.getElementById("hero-progress-text").textContent = `${approvedCount}/6 Sprints Verified`;
+      document.getElementById("nav-xp-badge").textContent = `${approvedCount}/6 Sprints`;
+      document.getElementById("hero-progress-bar").style.width = `${pct}%`;
+
+      const dotsEl = document.getElementById("hero-sprint-dots");
+      dotsEl.innerHTML = SPRINTS.map(s => {
+        const st = (sprintState[s.id]?.status || "").toUpperCase();
+        const badge = st === "APPROVED"
+          ? `<span class="text-[#C5FF00] font-bold">✓ APPROVED</span>`
+          : st === "PENDING_REVIEW"
+            ? `<span class="text-[#38bdf8]">● PENDING</span>`
+            : `<span class="text-slate-600">○ OPEN</span>`;
+        return `<div class="flex justify-between"><span>${s.id}</span>${badge}</div>`;
+      }).join("");
+
+      const certBtn = document.getElementById("unlock-cert-btn");
+      const showcaseBanner = document.getElementById("capstone-showcase-banner");
+
+      if (approvedCount === SPRINTS.length) {
+        certBtn.disabled = false;
+        certBtn.className = "w-full py-2.5 px-4 rounded-xl text-xs lime-btn cursor-pointer";
+        certBtn.innerHTML = `<i class="fa-solid fa-award mr-1.5"></i> Claim Verified Certificate`;
+        showcaseBanner.classList.remove("hidden");
+      } else {
+        certBtn.disabled = true;
+        certBtn.className = "w-full py-2.5 px-4 rounded-xl text-xs font-extrabold bg-[#111827] border border-[#1f2937] text-slate-500 cursor-not-allowed";
+        certBtn.innerHTML = `<i class="fa-solid fa-lock mr-1.5"></i> Complete ${SPRINTS.length - approvedCount} More Sprint(s)`;
+        showcaseBanner.classList.add("hidden");
+      }
+    }
+
+    function renderSprintNav() {
+      const container = document.getElementById("sprint-nav-list");
+      container.innerHTML = SPRINTS.map((s, idx) => {
+        const st = (sprintState[s.id]?.status || "").toUpperCase();
+        const isActive = idx === activeSprintIndex;
+        let statusIcon = `<span class="text-slate-500 font-mono-code text-[11px]">0${s.num}</span>`;
+        if (st === "APPROVED") statusIcon = `<i class="fa-solid fa-circle-check text-[#C5FF00]"></i>`;
+        else if (st === "PENDING_REVIEW") statusIcon = `<i class="fa-solid fa-clock text-[#38bdf8]"></i>`;
+
+        return `
+          <button
+            onclick="selectSprint(${idx})"
+            class="w-full text-left p-4 rounded-xl border transition cursor-pointer ${
+              isActive
+                ? "bg-[#111827] border-[#C5FF00] shadow-lg"
+                : "bg-[#111827]/70 border-[#1f2937] hover:border-slate-600"
+            }"
+          >
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-mono-code font-bold uppercase tracking-wider ${isActive ? "text-[#C5FF00]" : "text-slate-400"}">
+                ${s.id}
+              </span>
+              ${statusIcon}
+            </div>
+            <div class="text-xs font-bold text-white leading-snug">${s.title}</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectSprint(idx) {
+      activeSprintIndex = idx;
+      repoVerifiedData = null;
+      gasPingOk = false;
+      renderSprintNav();
+
+      const s = SPRINTS[idx];
+      const saved = sprintState[s.id] || {};
+      const st = (saved.status || "NOT_SUBMITTED").toUpperCase();
+
+      document.getElementById("active-sprint-tag").textContent = `SPRINT ${s.num} OF 6 • ${s.id}`;
+      document.getElementById("active-sprint-title").textContent = s.title;
+      document.getElementById("active-sprint-objective").textContent = s.objective;
+      document.getElementById("active-sprint-artifact").textContent = s.artifact;
+
+      document.getElementById("active-sprint-steps").innerHTML = s.steps.map(step => `<li>${step}</li>`).join("");
+      document.getElementById("active-sprint-code").textContent = s.code;
+      document.getElementById("active-sprint-criteria").innerHTML = s.criteria.map(c =>
+        `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-[#C5FF00] mt-0.5"></i><span>${c}</span></li>`
+      ).join("");
+
+      const badge = document.getElementById("active-sprint-status-badge");
+      if (st === "APPROVED") {
+        badge.textContent = "✓ APPROVED";
+        badge.className = "px-3 py-1 rounded-lg text-xs font-mono-code font-bold bg-[#C5FF00]/15 text-[#C5FF00] border border-[#C5FF00]/30";
+      } else if (st === "PENDING_REVIEW") {
+        badge.textContent = "● PENDING REVIEW";
+        badge.className = "px-3 py-1 rounded-lg text-xs font-mono-code font-bold bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/30";
+      } else {
+        badge.textContent = "NOT SUBMITTED";
+        badge.className = "px-3 py-1 rounded-lg text-xs font-mono-code font-bold bg-[#090d16] text-slate-400 border border-[#1f2937]";
+      }
+
+      // Restore previous inputs if submitted
+      document.getElementById("sub-github-url").value = saved.githubUrl || "";
+      document.getElementById("sub-demo-url").value = saved.demoUrl || "";
+      document.getElementById("sub-gas-url").value = saved.gasUrl || "";
+      document.getElementById("sub-notes").value = saved.notes || "";
+      document.getElementById("github-verify-box").classList.add("hidden");
+      document.getElementById("gas-ping-box").classList.add("hidden");
+      document.getElementById("submit-feedback-msg").textContent = "";
+
+      const remarkPanel = document.getElementById("mentor-remark-panel");
+      if (saved.remark) {
+        remarkPanel.classList.remove("hidden");
+        remarkPanel.innerHTML = `<strong><i class="fa-solid fa-comment-dots mr-1"></i> Mentor Remark:</strong> ${saved.remark}`;
+      } else {
+        remarkPanel.classList.add("hidden");
+      }
+
+      recalculateAutoScore();
+      updateOverallProgress();
+    }
+
+    function copyStarterCode() {
+      const code = document.getElementById("active-sprint-code").textContent;
+      navigator.clipboard.writeText(code);
+      const btn = document.getElementById("copy-code-btn");
+      btn.innerHTML = `<i class="fa-solid fa-check mr-1"></i> Copied!`;
+      setTimeout(() => { btn.innerHTML = `<i class="fa-regular fa-copy mr-1"></i> Copy Snippet`; }, 2000);
+    }
+
+    // =========================================================================
+    // CLIENT-SIDE SANDBOX VALIDATOR (GITHUB REST API + GAS ENDPOINT PING)
+    // =========================================================================
+    function recalculateAutoScore() {
+      let score = 0;
+      if (repoVerifiedData && repoVerifiedData.isPublic) score += 45;
+      if (repoVerifiedData && repoVerifiedData.hasReadme) score += 25;
+      if (document.getElementById("sub-demo-url").value.trim().startsWith("http")) score += 15;
+      if (gasPingOk) score += 15;
+      document.getElementById("auto-score-pill").textContent = `Auto-Check Score: ${score}/100`;
+      return score;
+    }
+
+    async function verifyGitHubRepo() {
+      const rawUrl = document.getElementById("sub-github-url").value.trim();
+      const box = document.getElementById("github-verify-box");
+      const btn = document.getElementById("verify-repo-btn");
+
+      const match = rawUrl.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/?#]+)/i);
+      if (!match) {
+        box.classList.remove("hidden");
+        box.className = "mt-2.5 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs font-mono-code text-rose-400";
+        box.textContent = "✕ Enter a valid public GitHub repository URL (https://github.com/owner/repo).";
+        return;
+      }
+
+      const owner = match[1];
+      const repo = match[2].replace(/\.git$/i, "");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Checking API...`;
+
+      try {
+        const repoRes = await fetch(`https://api.github.com/repos/${owner}/${repo}`);
+        if (!repoRes.ok) throw new Error("Repository not found or is private (HTTP " + repoRes.status + ").");
+        const repoJson = await repoRes.json();
+
+        const readmeRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/readme`);
+        const hasReadme = readmeRes.ok;
+
+        repoVerifiedData = {
+          isPublic: !repoJson.private,
+          hasReadme,
+          stars: repoJson.stargazers_count || 0,
+          updatedAt: new Date(repoJson.pushed_at).toLocaleDateString()
+        };
+
+        box.classList.remove("hidden");
+        box.className = "mt-2.5 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono-code text-emerald-300 flex flex-wrap items-center justify-between gap-2";
+        box.innerHTML = `
+          <span><strong class="text-[#C5FF00]">✓ Repo Verified:</strong> ${owner}/${repo} (Public)</span>
+          <span>README.md: <strong>${hasReadme ? "Present ✓" : "Missing ✕"}</strong> • Stars: ${repoVerifiedData.stars} • Last Push: ${repoVerifiedData.updatedAt}</span>
+        `;
+      } catch (err) {
+        repoVerifiedData = null;
+        box.classList.remove("hidden");
+        box.className = "mt-2.5 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs font-mono-code text-rose-400";
+        box.textContent = "✕ " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-brands fa-github mr-1.5"></i>Verify GitHub Repo`;
+        recalculateAutoScore();
+      }
+    }
+
+    async function pingAppsScriptEndpoint() {
+      const gasUrl = document.getElementById("sub-gas-url").value.trim();
+      const box = document.getElementById("gas-ping-box");
+      const btn = document.getElementById("ping-gas-btn");
+
+      if (!gasUrl.startsWith("https://script.google.com/")) {
+        box.classList.remove("hidden");
+        box.className = "mt-2 p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-[11px] font-mono-code text-rose-400";
+        box.textContent = "✕ URL must start with https://script.google.com/";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Pinging...";
+
+      try {
+        const testUrl = new URL(gasUrl);
+        testUrl.searchParams.set("action", "health");
+        testUrl.searchParams.set("ping", "1");
+
+        const res = await fetch(testUrl.toString());
+        const json = await res.json();
+        gasPingOk = true;
+
+        box.classList.remove("hidden");
+        box.className = "mt-2 p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-mono-code text-emerald-300";
+        box.textContent = `✓ Endpoint 200 OK • JSON Response (${json.status || "ok"})`;
+      } catch (err) {
+        gasPingOk = false;
+        box.classList.remove("hidden");
+        box.className = "mt-2 p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-[11px] font-mono-code text-rose-400";
+        box.textContent = "✕ Endpoint unreachable or non-JSON response.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Ping Endpoint";
+        recalculateAutoScore();
+      }
+    }
+
+    // =========================================================================
+    // SUBMIT SPRINT TO GOOGLE SHEETS
+    // =========================================================================
+    async function handleSprintSubmission(e) {
+      e.preventDefault();
+      if (!currentUser || !currentUser.email) {
+        openInlineAuth();
+        return;
+      }
+
+      const s = SPRINTS[activeSprintIndex];
+      const githubUrl = document.getElementById("sub-github-url").value.trim();
+      const demoUrl = document.getElementById("sub-demo-url").value.trim();
+      const gasUrl = document.getElementById("sub-gas-url").value.trim();
+      const notes = document.getElementById("sub-notes").value.trim();
+      const autoScore = recalculateAutoScore();
+
+      const btn = document.getElementById("submit-sprint-btn");
+      const fb = document.getElementById("submit-feedback-msg");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Submitting...`;
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "submit_internship_sprint",
+            email: currentUser.email,
+            name: currentUser.name || currentUser.email,
+            courseId: COURSE_ID,
+            taskId: s.id,
+            githubUrl,
+            demoUrl,
+            gasUrl,
+            notes,
+            autoScore
+          })
+        });
+        const data = await res.json();
+        if (data.status === "success") {
+          sprintState[s.id] = {
+            status: "PENDING_REVIEW",
+            githubUrl,
+            demoUrl,
+            gasUrl,
+            notes,
+            autoScore
+          };
+          fb.className = "text-xs font-mono-code font-semibold text-[#C5FF00]";
+          fb.textContent = `✓ ${s.id} logged to Openbox Submissions & admin notified!`;
+          selectSprint(activeSprintIndex);
+        } else {
+          fb.className = "text-xs font-mono-code font-semibold text-rose-400";
+          fb.textContent = "✕ " + (data.message || "Submission failed.");
+        }
+      } catch (err) {
+        fb.className = "text-xs font-mono-code font-semibold text-rose-400";
+        fb.textContent = "✕ Network error submitting to Google Apps Script.";
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Submit Sprint Deliverable`;
+      }
+    }
+
+    // =========================================================================
+    // CAPSTONE CERTIFICATE CANVAS & LINKEDIN POST GENERATOR
+    // =========================================================================
+    function getCertId() {
+      const seed = (currentUser?.email || "builder") + COURSE_ID;
+      return "OBX-QNT-2026-" + btoa(seed).replace(/[^A-Z0-9]/gi, "").slice(0, 6).toUpperCase();
+    }
+
+    function getFinalRepoUrl() {
+      return sprintState["SPRINT-6"]?.githubUrl || sprintState["SPRINT-1"]?.githubUrl || "https://github.com/aviral-hub/openboxgrowthpartner";
+    }
+
+    function buildLinkedInPost() {
+      const certId = getCertId();
+      const repoUrl = getFinalRepoUrl();
+      return `Excited to share that I have completed the Quantitative Intraday AI & Self-Learning Trading Terminal Virtual Internship with Openbox Growth Partner!\n\n` +
+        `Over 6 engineering sprints, I built and deployed:\n` +
+        `• Multi-asset real-time WebSocket & session-gated market ingestion\n` +
+        `• Intraday VWAP ±2σ, RVOL, ATR momentum, CVD & Hurst Exponent regime detection\n` +
+        `• Online logistic regression with Triple-Barrier labeling & <48% accuracy circuit breaker\n` +
+        `• Persistent Google Sheets weight auditing & daily automated P&L digests\n\n` +
+        `Live GitHub Repository: ${repoUrl}\n` +
+        `Verified Credential ID: ${certId} | Portal: https://openboxgrowth.vercel.app/quant-internship.html\n\n` +
+        `#OpenboxGrowthPartner #QuantFinance #AlgorithmicTrading #MachineLearning #JavaScript #GoogleAppsScript #ProofOfWork`;
+    }
+
+    function copyLinkedInShowcasePost() {
+      navigator.clipboard.writeText(buildLinkedInPost());
+      const btn = document.getElementById("copy-li-post-btn");
+      if (btn) {
+        btn.innerHTML = `<i class="fa-solid fa-check"></i> Copied to Clipboard!`;
+        setTimeout(() => { btn.innerHTML = `<i class="fa-brands fa-linkedin"></i> Copy LinkedIn Project &amp; Certificate Post`; }, 2200);
+      }
+    }
+
+    function openCapstoneCertificate() {
+      document.getElementById("capstone-cert-modal").classList.remove("hidden");
+      document.getElementById("linkedin-post-preview").textContent = buildLinkedInPost();
+
+      const canvas = document.getElementById("capstone-canvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      const studentName = (currentUser?.name || "Openbox Builder").toUpperCase();
+      const certId = getCertId();
+      const repoUrl = getFinalRepoUrl();
+      const issueDate = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
+      // Deep Obsidian Background
+      ctx.fillStyle = "#090d16";
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle Grid Lines
+      ctx.strokeStyle = "rgba(255,255,255,0.03)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      // Neon Lime Outer Border & Cyan Inner Frame
+      ctx.strokeStyle = "#C5FF00";
+      ctx.lineWidth = 5;
+      ctx.strokeRect(42, 42, W - 84, H - 84);
+
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(60, 60, W - 120, H - 120);
+
+      // Header
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#C5FF00";
+      ctx.font = "800 22px 'JetBrains Mono', monospace";
+      ctx.fillText("OPENBOX GROWTH PARTNER • QUANTPULSE LABS", W / 2, 140);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 50px 'Inter', sans-serif";
+      ctx.fillText("VERIFIED INTERNSHIP CERTIFICATE", W / 2, 220);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "500 21px 'Inter', sans-serif";
+      ctx.fillText("This certifies that", W / 2, 295);
+
+      // Recipient Name
+      ctx.fillStyle = "#C5FF00";
+      ctx.font = "800 58px 'Inter', sans-serif";
+      ctx.fillText(studentName, W / 2, 375);
+
+      ctx.strokeStyle = "#1f2937";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 320, 400);
+      ctx.lineTo(W / 2 + 320, 400);
+      ctx.stroke();
+
+      // Track Description
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "500 21px 'Inter', sans-serif";
+      ctx.fillText("has completed all 6 production engineering sprints and capstone audit for", W / 2, 455);
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "800 32px 'Inter', sans-serif";
+      ctx.fillText("Quantitative Intraday AI & Self-Learning Trading Terminal", W / 2, 512);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 16px 'JetBrains Mono', monospace";
+      ctx.fillText("Stack: WebSockets • VWAP/Hurst Features • Online Logistic Regression • Triple-Barrier • Apps Script", W / 2, 568);
+
+      // GitHub Deliverable Pill
+      ctx.fillStyle = "#111827";
+      ctx.fillRect(W / 2 - 360, 602, 720, 44);
+      ctx.strokeStyle = "#1f2937";
+      ctx.strokeRect(W / 2 - 360, 602, 720, 44);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "600 15px 'JetBrains Mono', monospace";
+      ctx.fillText(`DELIVERABLE: ${repoUrl}`, W / 2, 630);
+
+      // Footer Columns
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 18px 'JetBrains Mono', monospace";
+      ctx.fillText(`ISSUED: ${issueDate}`, 110, 770);
+      ctx.fillStyle = "#C5FF00";
+      ctx.fillText(`CREDENTIAL ID: ${certId}`, 110, 804);
+      ctx.fillStyle = "#64748b";
+      ctx.font = "500 14px 'JetBrains Mono', monospace";
+      ctx.fillText(`VERIFY: https://openboxgrowth.vercel.app/quant-internship.html?cert=${certId}`, 110, 836);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 24px 'Inter', sans-serif";
+      ctx.fillText("Aviral Pathak", W - 110, 775);
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "600 15px 'Inter', sans-serif";
+      ctx.fillText("Founder & Lead Mentor, Openbox Growth Partner", W - 110, 806);
+    }
+
+    function downloadCapstonePng() {
+      const canvas = document.getElementById("capstone-canvas");
+      const link = document.createElement("a");
+      link.download = `Openbox_QuantPulse_Certificate_${(currentUser?.name || "Builder").replace(/\s+/g, "_")}.png`;
+      link.href = canvas.toDataURL("image/png", 1.0);
+      link.click();
+    }
+  </script>
+</body>
+</html>
